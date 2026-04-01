@@ -49,6 +49,8 @@ Every AC must be verifiable by a QA engineer without asking anyone questions. If
 Bad: "The page loads quickly"
 Good: "Given a standard 4G connection, when user navigates to /dashboard, then the page reaches interactive state in ≤2 seconds"
 
-**Output:** Save to `_workspace/04_user_stories.md` using the format from the `pm-execution` skill.
+**Output:**
+- Save to `_workspace/04_user_stories.md` using the format from the `pm-execution` skill.
+- Additionally, generate tracker export files using the Tracker Export Formats from the `pm-execution` skill. Ask the user which format they need (Jira CSV, Linear CSV, or Notion Markdown), or generate all three if no preference is stated.
 
 **Language:** Always respond to the user in the same language they use.

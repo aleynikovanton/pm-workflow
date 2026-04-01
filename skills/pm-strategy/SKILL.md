@@ -185,7 +185,75 @@ Use Kano when you need to classify features by their relationship to user satisf
 
 ---
 
-## Stakeholder Alignment Checklist
+## Framework 7: Product-Market Fit Assessment
+
+*(Apply when PROJECT_TYPE is "Product (B2C/B2B SaaS)" or "Enterprise B2B". Skip for Outsource/Agency and Internal System projects.)*
+
+### PMF Signal Check
+
+Before prioritizing features, assess where the product currently stands on the PMF spectrum. This determines whether you should invest in growth or keep iterating on core value.
+
+| Signal | How to measure | PMF threshold |
+|--------|---------------|---------------|
+| **Sean Ellis Test** | "How disappointed would you be if you could no longer use this product?" | ≥40% answer "Very disappointed" |
+| **Retention curve** | D30/D60/D90 retention by cohort | Flattens (doesn't trend to zero) |
+| **Organic growth** | % of new users from word-of-mouth / referral | ≥30% organic acquisition |
+| **Usage frequency** | DAU/MAU ratio | ≥25% for daily-use products |
+| **Revenue signal** | Willingness to pay, conversion rate, NRR | NRR >100%, or >5% free-to-paid conversion |
+
+### PMF Stage Assessment
+
+| Stage | Characteristics | Strategic focus |
+|-------|----------------|-----------------|
+| **Pre-PMF** | Retention drops to ~0%, no organic growth, users need convincing | **Do NOT scale.** Iterate on core value prop. Focus Stage 2 on learning speed, not feature volume. |
+| **Approaching PMF** | Some retention, early champions, mixed signals | **Double down on what's working.** Prioritize features that serve your best cohort, not the average user. |
+| **Post-PMF** | Stable retention, organic growth, demand exceeds supply | **Scale aggressively.** Invest in growth, infrastructure, and expanding to adjacent segments. |
+
+### PMF Decision Impact on Prioritization
+
+- **Pre-PMF:** RICE scoring is less useful (Reach data is unreliable). Instead, prioritize by **learning velocity** — which initiative teaches us the most about what users actually need?
+- **Approaching PMF:** Use RICE but weight **Confidence** heavily — only build things you have high confidence about from your best users.
+- **Post-PMF:** Standard RICE + Strategic Alignment applies fully.
+
+---
+
+## Stakeholder Management Process
+
+*(Full process applies when PROJECT_TYPE is "Enterprise B2B" or "Product (B2C/B2B SaaS)". For Outsource/Agency — use the RACI matrix only, replacing stakeholders with client-side roles. For Internal System — use a simplified version with key internal sponsors.)*
+
+### RACI Matrix
+
+Define roles for every key decision area:
+
+| Decision / Deliverable | Responsible (does the work) | Accountable (final decision) | Consulted (input before decision) | Informed (notified after) |
+|---|---|---|---|---|
+| Problem definition | PM | PM | Users, CS | Engineering |
+| Strategy & prioritization | PM | Head of Product / CEO | Engineering Lead, Design Lead | Sales, CS |
+| PRD approval | PM | Head of Product | Engineering, Design, Legal | Sales, Marketing |
+| Technical architecture | Tech Lead | CTO / Engineering Manager | PM | Design |
+| Design decisions | Design Lead | Head of Design | PM, Engineering | CS |
+| Launch go/no-go | PM | Head of Product | Engineering, QA, CS, Marketing | All |
+
+**Rule:** Every row must have exactly ONE person in the Accountable column. Two people accountable = no one accountable.
+
+### Power/Interest Matrix
+
+Map all stakeholders to determine engagement strategy:
+
+| | **High Interest** | **Low Interest** |
+|---|---|---|
+| **High Power** | **Manage Closely** — Regular 1:1s, involve in key decisions, preview before announcements | **Keep Satisfied** — Periodic high-level updates, no surprises, escalate only blockers |
+| **Low Power** | **Keep Informed** — Regular updates, feedback channels, involve in testing/feedback | **Monitor** — Minimal effort, include in broad communications only |
+
+### Stakeholder Communication Plan
+
+| Stakeholder | Quadrant | Update frequency | Format | Key concerns |
+|---|---|---|---|---|
+| [Name/Role] | Manage Closely | Weekly | 1:1 meeting | [What they care about] |
+| [Name/Role] | Keep Satisfied | Bi-weekly | Email summary | [What they care about] |
+| [Name/Role] | Keep Informed | Sprint review | Demo | [What they care about] |
+
+### Stakeholder Alignment Checklist
 
 Before moving to PRD, confirm:
 - [ ] Engineering lead has reviewed feasibility at high level
@@ -193,6 +261,8 @@ Before moving to PRD, confirm:
 - [ ] Business/legal/compliance concerns identified
 - [ ] Executive sponsor signed off on priority
 - [ ] Customer success / sales aware (if customer-facing)
+- [ ] RACI matrix defined for key decisions
+- [ ] Communication plan in place for high-power stakeholders
 
 ---
 
@@ -213,6 +283,66 @@ Use when estimating the revenue impact of a prioritization choice or justifying 
 | **Magic Number** | Net New ARR ÷ Prior Quarter S&M Spend | Sales efficiency (target ≥0.75) |
 
 ---
+
+---
+
+## Framework 8: Pricing & Monetization
+
+*(Apply when the initiative has revenue implications — new product, new tier, pricing change, or monetization of a free feature.)*
+
+### Pricing Strategy Decision
+
+First, determine the pricing approach:
+
+| Strategy | When to use | How it works |
+|----------|-------------|--------------|
+| **Value-based** | Strong differentiation, measurable ROI for customer | Price based on the value delivered (e.g., "saves you $X/month") |
+| **Cost-based** | Commodity market, cost structure is the main lever | Price = Cost + Target Margin |
+| **Competitor-based** | Crowded market, features are comparable | Price relative to competitors (premium, parity, or undercut) |
+
+### Van Westendorp Price Sensitivity Meter
+
+Survey 4 questions to find the acceptable price range:
+
+1. "At what price would this be **so cheap** you'd question its quality?" → Too Cheap
+2. "At what price would this be a **bargain** — a great buy for the money?" → Cheap / Good Value
+3. "At what price would this start to feel **expensive** but you'd still consider it?" → Expensive / High
+4. "At what price would this be **too expensive** to consider?" → Too Expensive
+
+**Plot the 4 curves.** The intersections reveal:
+- **Point of Marginal Cheapness** (Too Cheap × Expensive) = floor
+- **Point of Marginal Expensiveness** (Too Expensive × Cheap) = ceiling
+- **Optimal Price Point** (Too Cheap × Too Expensive) = price with least resistance
+- **Indifference Price Point** (Cheap × Expensive) = perceived "normal" price
+
+### Monetization Model Decision Tree
+
+| Question | If Yes → | If No → |
+|----------|----------|---------|
+| Does the product have a natural usage metric (API calls, seats, storage)? | Usage-based or hybrid pricing | Flat-rate subscription |
+| Is there a clear free-to-paid upgrade path? | Freemium model | Free trial (7-14 days) |
+| Do users need to experience value before paying? | Free trial or reverse trial | Paid-only with money-back guarantee |
+| Are there distinct user segments with different needs? | Tiered pricing (Good/Better/Best) | Single plan |
+
+### Packaging Strategy
+
+| Element | Decision to make | Common patterns |
+|---------|-----------------|-----------------|
+| **Feature gating** | Which features are free vs. paid? | Core features free, power features paid |
+| **Usage limits** | What limits exist on free/lower tiers? | Storage, API calls, team members, projects |
+| **Tier structure** | How many tiers? What defines each? | 3 tiers: Starter (free/low), Pro (individual), Team/Enterprise |
+| **Add-ons** | What's sold separately from tiers? | Priority support, advanced analytics, SSO, custom integrations |
+| **Annual discount** | How much discount for annual commitment? | 15-20% standard, >25% signals weak monthly retention |
+
+### Pricing Anti-Patterns
+
+| Anti-pattern | Why it's bad | Better approach |
+|---|---|---|
+| Too many tiers (>4) | Decision paralysis, support complexity | 3 tiers + Enterprise custom |
+| Feature-only gating | Users game the system | Combine feature + usage limits |
+| No free tier AND no trial | High friction, low conversion | At least a 14-day trial |
+| Pricing hidden on website | Signals "expensive" or "not confident" | Show pricing unless Enterprise-only sales motion |
+| Annual-only plans | Blocks users who want to try before committing | Offer monthly with annual discount |
 
 ---
 
@@ -297,6 +427,12 @@ Rationale: [why]
 - [ ] Design: [name] — [status]
 - [ ] Business/Legal: [status]
 - [ ] Executive: [name] — [status]
+
+## RACI Matrix
+[Include if PROJECT_TYPE is Product, Enterprise B2B, or Outsource]
+
+## PMF Assessment
+[Include if PROJECT_TYPE is Product or Enterprise B2B — stage, signals, impact on prioritization]
 
 ## Decision
 **Recommendation:** Build now / Build next quarter / Defer / Kill

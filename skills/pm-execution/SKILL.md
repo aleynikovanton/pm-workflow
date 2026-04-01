@@ -54,6 +54,45 @@ And [additional expected behavior]
 
 ---
 
+## Estimation Model
+
+### Primary: Fibonacci SP + 3D Estimation
+
+Use Fibonacci Story Points as the primary estimation method across all modes:
+
+| SP | Effort level | Rule |
+|----|-------------|------|
+| 1 | Few hours — trivial, fully understood | |
+| 3 | 1–2 days — small, well-scoped | |
+| 5 | 3–5 days — medium complexity, some unknowns | |
+| 8 | ~1 week — complex, significant unknowns | |
+| 13 | 1–2 weeks — large; consider splitting | |
+| **21+** | **Must decompose before sprint planning** | Hard rule — no exceptions |
+
+**3D Estimation Model** *(prevents underestimation)*
+
+Rate each story across three dimensions (1–5):
+- **Technical Complexity** — How difficult is the implementation?
+- **Domain Complexity** — How well does the team understand this product area?
+- **Uncertainty** — How many unknowns remain unresolved?
+
+> **Final SP = max(Technical, Domain, Uncertainty)** — not the average.
+> Using the maximum accounts for the worst-case risk dimension and prevents optimism bias.
+
+### Optional: T-shirt Sizing (early rough estimates only)
+
+Use T-shirt sizes (XS/S/M/L/XL) only for initial high-level scoping before detailed estimation. Map to Fibonacci before sprint planning:
+
+| T-shirt | Fibonacci SP | Typical effort |
+|---------|-------------|----------------|
+| XS | 1 | Few hours |
+| S | 3 | 1–2 days |
+| M | 5 | 3–5 days |
+| L | 8–13 | 1–2 weeks |
+| XL | 21+ | Must decompose |
+
+---
+
 ## Story Writing Checklist
 
 For each user story, verify:
@@ -62,7 +101,7 @@ For each user story, verify:
 - [ ] Acceptance criteria are specific and testable
 - [ ] Edge cases and error states are covered
 - [ ] Dependencies on other stories are noted
-- [ ] T-shirt size estimate is included (XS/S/M/L/XL)
+- [ ] Fibonacci SP estimate with 3D scoring is included
 
 ---
 
@@ -121,6 +160,64 @@ For each epic, document for designers:
 
 ---
 
+## Design Handoff & Review Process
+
+### Design Review Milestone
+
+Before engineering starts, design must pass a formal review. Include this as a gate in the sprint planning process.
+
+**Design Review Checklist:**
+- [ ] All key screens designed (happy path + edge cases)
+- [ ] Empty states, error states, and loading states defined
+- [ ] Responsive breakpoints specified (if applicable)
+- [ ] Interaction patterns documented (hover, click, transition animations)
+- [ ] Accessibility reviewed (contrast ratios, focus states, screen reader labels)
+- [ ] Design tokens / component library used consistently
+- [ ] Handoff annotations added (spacing, sizing, interaction notes)
+
+### Figma / Design File Structure Guidelines
+
+Recommend this structure for design files to keep handoff clean:
+
+```
+📁 [Feature Name]
+├── 📄 Cover — Feature name, status, date, links
+├── 📄 User Flow — End-to-end flow diagram
+├── 📄 Screens — All screens organized by state
+│   ├── Default state
+│   ├── Empty state
+│   ├── Error state
+│   ├── Loading state
+│   └── Edge cases
+├── 📄 Components — New or modified components (linked to design system)
+├── 📄 Responsive — Mobile / Tablet / Desktop variants
+└── 📄 Prototype — Interactive prototype link
+```
+
+**Naming convention:** `[Feature]-[Screen]-[State]` (e.g., `Checkout-Cart-EmptyState`)
+
+### Design QA Process
+
+After engineering implements the feature, run a Design QA pass:
+
+**Design QA Checklist:**
+- [ ] Visual accuracy — pixel-level match to design file
+- [ ] Spacing and alignment — matches design tokens
+- [ ] Typography — correct fonts, sizes, weights, line heights
+- [ ] Colors — match design system tokens (check dark mode if applicable)
+- [ ] Interactive states — hover, active, focus, disabled all correct
+- [ ] Responsive behavior — tested on mobile, tablet, desktop breakpoints
+- [ ] Animations / transitions — timing and easing match spec
+- [ ] Edge cases — long text, missing images, empty data render correctly
+
+**Process:**
+1. Designer reviews on staging environment
+2. Files bugs as "Design QA" labeled tickets
+3. Engineering fixes before PM review
+4. Designer signs off → ready for PM acceptance
+
+---
+
 ## Experiment Design *(for validating solutions before full rollout)*
 
 Use when you want to run an A/B test or phased rollout with measurable success criteria before committing to full development.
@@ -161,6 +258,61 @@ Kill if:    Primary metric is negative with statistical significance
 
 ---
 
+## Tracker Export Formats
+
+After generating user stories, produce an export-ready file that can be imported directly into a project tracker. Ask the user which format they need, or generate all three.
+
+### Option A: Jira CSV Import (`_workspace/04_export_jira.csv`)
+
+```csv
+Summary,Issue Type,Description,Priority,Story Points,Epic Link,Labels,Acceptance Criteria
+"[Story title]",Story,"As a [role], I want to [action] so that [benefit]",Medium,5,"[Epic name]","backend,api","Given [context], when [action], then [outcome]"
+```
+
+**Jira CSV import notes:**
+- Summary = story title (max 255 chars)
+- Issue Type: Epic, Story, Task, Sub-task
+- Priority: Highest, High, Medium, Low, Lowest
+- Labels: comma-separated inside quotes
+- Story Points: numeric (Fibonacci)
+
+### Option B: Linear-compatible CSV (`_workspace/04_export_linear.csv`)
+
+```csv
+Title,Description,Priority,Estimate,Label,Project
+"[Story title]","As a [role], I want to [action] so that [benefit]\n\nAcceptance Criteria:\n- Given...",2,5,"Feature","[Project name]"
+```
+
+**Linear priority mapping:** 0=No priority, 1=Urgent, 2=High, 3=Medium, 4=Low
+
+### Option C: Notion-compatible Markdown (`_workspace/04_export_notion.md`)
+
+Each story as a structured block with parseable metadata:
+
+```markdown
+## [Story Title]
+
+| Property | Value |
+|----------|-------|
+| Type | Story |
+| Epic | [Epic name] |
+| Priority | Must Have |
+| Story Points | 5 |
+| Status | To Do |
+| Labels | backend, api |
+
+**Description:**
+As a [role], I want to [action] so that [benefit].
+
+**Acceptance Criteria:**
+- [ ] Given [context], when [action], then [outcome]
+- [ ] Given [context], when [action], then [outcome]
+
+---
+```
+
+---
+
 ## Output Format for `_workspace/04_user_stories.md`
 
 ```markdown
@@ -184,7 +336,7 @@ As a [role], I want to [action] so that [benefit].
 - Given [context], when [action], then [outcome]
 - Given [context], when [action], then [outcome]
 
-**T-shirt size:** S/M/L/XL
+**Estimate:** [X] SP (Tech: [1-5], Domain: [1-5], Uncertainty: [1-5])
 **Dependencies:** [story IDs or none]
 
 ---

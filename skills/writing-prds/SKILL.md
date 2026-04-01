@@ -142,6 +142,16 @@ Every requirement links to a User Story. MoSCoW applied per requirement.
 - **Compatibility:** [browsers, devices, API versions]
 - **Accessibility:** [WCAG level, if applicable]
 
+**Localization & Internationalization Checklist** *(fill applicable items)*
+- [ ] Supported languages: [list languages for launch and future phases]
+- [ ] RTL/LTR requirements: [does the product need right-to-left layout support?]
+- [ ] Date/time formats: [ISO 8601, locale-specific, timezone handling]
+- [ ] Number/currency formats: [decimal separators, currency symbols, formatting rules]
+- [ ] Content localization plan: [who translates, what workflow, what tools (Crowdin, Lokalise, etc.)]
+- [ ] String externalization: [all user-facing strings must be in resource files, not hardcoded]
+- [ ] Pluralization rules: [languages have different plural forms — specify handling]
+- [ ] Media/image localization: [screenshots, illustrations with text, marketing assets]
+
 ---
 
 ### Section 8 — Acceptance Criteria *(Must-have FRs only)*

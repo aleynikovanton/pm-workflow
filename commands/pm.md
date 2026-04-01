@@ -27,6 +27,25 @@ Save the chosen mode to variable `SELECTED_MODE`.
 
 ---
 
+## STEP 0.5 — PROJECT TYPE SELECTION (MANDATORY)
+
+Ask the user to select their project type. This choice affects which frameworks and templates are used throughout the pipeline.
+
+Ask using AskUserQuestion with these 4 options:
+
+**Question:** "What type of project are you working on? This determines which discovery track, frameworks, and templates will be applied."
+**Header:** "Project Type"
+- **Product (B2C/B2B SaaS)** — Building or improving a product for end users or businesses. Full discovery with JTBD, CustDev, PMF assessment, competitive analysis.
+- **Enterprise B2B** — Large-scale B2B with complex sales cycles, multiple stakeholders, compliance requirements. Includes stakeholder mapping (RACI, Power/Interest), procurement flow, compliance checks.
+- **Outsource / Agency** — Building for a client with defined requirements. Focus on requirement clarification, client expectation management, change request process, acceptance criteria alignment.
+- **Internal System / Dashboard** — Internal tools, admin panels, dashboards. Focus on workflow optimization, internal user interviews, integration mapping, operational metrics.
+
+Save the chosen type to variable `PROJECT_TYPE`.
+
+Write `PROJECT_TYPE` into `_workspace/00_context.md` alongside mode and stage.
+
+---
+
 ## STEP 1 — STAGE SELECTION (FLEXIBLE START)
 
 Check if a `_workspace/` directory exists in the current working directory.
@@ -73,6 +92,7 @@ Write `_workspace/00_context.md` with the following content:
 ## Session Info
 - Date: [current date]
 - Mode: [SELECTED_MODE]
+- Project Type: [PROJECT_TYPE]
 - Start Stage: [START_STAGE]
 
 ## Product Description
@@ -90,7 +110,7 @@ Write `_workspace/00_context.md` with the following content:
 ```
 
 Announce to the user:
-> "✅ Workspace created. Mode: **[SELECTED_MODE]**. Starting from Stage [START_STAGE]. All outputs will be saved to `_workspace/`."
+> "✅ Workspace created. Mode: **[SELECTED_MODE]**. Project type: **[PROJECT_TYPE]**. Starting from Stage [START_STAGE]. All outputs will be saved to `_workspace/`."
 
 ---
 

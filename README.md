@@ -14,11 +14,22 @@ The plugin provides a `/pm` command that orchestrates 5 PM stages sequentially, 
 
 | Stage | What Happens | Output File |
 |-------|-------------|-------------|
-| **1. Discovery** | Problem definition, user research, JTBD, competitive analysis | `_workspace/01_research.md` |
-| **2. Strategy** | OKR alignment, RICE scoring, MoSCoW prioritization | `_workspace/02_strategy.md` |
-| **3. PRD** | Full product requirements document (13 sections) | `_workspace/03_prd.md` |
-| **4. Execution** | Epics, user stories with acceptance criteria, design briefs | `_workspace/04_user_stories.md` |
+| **1. Discovery** | Problem definition, user research, JTBD, competitive analysis, existing artifacts analysis | `_workspace/01_research.md` |
+| **2. Strategy** | OKR alignment, RICE scoring, MoSCoW, PMF assessment, stakeholder management, pricing | `_workspace/02_strategy.md` |
+| **3. PRD** | Full product requirements document (13 sections + localization checklist) | `_workspace/03_prd.md` |
+| **4. Execution** | Epics, user stories, design handoff, tracker export (Jira/Linear/Notion) | `_workspace/04_user_stories.md` |
 | **5. Sprint** | Sprint goal, capacity planning, backlog, retro template | `_workspace/05_sprint.md` |
+
+### 4 Project Types
+
+Before the pipeline starts, select your project type — this determines which discovery tracks, frameworks, and templates are applied:
+
+| Project Type | Focus |
+|-------------|-------|
+| **Product (B2C/B2B SaaS)** | Full discovery with JTBD, CustDev, PMF assessment, competitive analysis |
+| **Enterprise B2B** | Buying committee mapping, procurement flow, compliance, stakeholder management (RACI, Power/Interest) |
+| **Outsource / Agency** | Client requirement clarification, acceptance criteria alignment, change request process |
+| **Internal System / Dashboard** | Workflow optimization, internal user interviews, integration mapping, operational metrics |
 
 ### 4 Orchestration Modes
 
@@ -123,6 +134,7 @@ cd ~/my-project
 
 3. Claude will ask you to:
    - **Select a mode** (mandatory — the pipeline won't start without it)
+   - **Select a project type** (Product / Enterprise B2B / Outsource / Internal System)
    - **Select a starting stage** (default: Stage 1)
    - **Describe your product/feature**
 
@@ -167,7 +179,7 @@ After running `/pm`, a `_workspace/` directory is created in your current workin
 
 ```
 _workspace/
-├── 00_context.md        # Session metadata: mode, start stage, product description
+├── 00_context.md        # Session metadata: mode, project type, start stage, product description
 ├── 01_research.md       # Stage 1 → Discovery & Problem Definition
 ├── 02_strategy.md       # Stage 2 → Strategy & Prioritization
 ├── 03_prd.md            # Stage 3 → Product Requirements Document
@@ -290,6 +302,8 @@ The plugin embeds production-grade PM frameworks directly in the skills:
 | User Journey Mapping | Stage 1 |
 | Assumption Mapping (4 categories) | Stage 1 |
 | Competitive Analysis + Signal Tracker | Stage 1 |
+| **Discovery Tracks** (Product / Enterprise B2B / Outsource / Internal) | Stage 1 |
+| **Existing Artifacts Check** (interviews, analytics, surveys, etc.) | Stage 1 |
 | OKR Alignment + Anti-patterns | Stage 2 |
 | RICE Scoring + Strategic Alignment | Stage 2 |
 | MoSCoW Prioritization | Stage 2 |
@@ -297,15 +311,21 @@ The plugin embeds production-grade PM frameworks directly in the skills:
 | AARRR / HEART / NSM Metrics | Stage 2 |
 | Portfolio Balance (Quick Win / Strategic Bet) | Stage 2 |
 | SaaS Financial Metrics | Stage 2 |
+| **Product-Market Fit Assessment** (Sean Ellis, retention, PMF stages) | Stage 2 |
+| **Stakeholder Management** (RACI, Power/Interest matrix) | Stage 2 |
+| **Pricing & Monetization** (Van Westendorp, packaging, decision tree) | Stage 2 |
 | AI Product Strategy Framework | Stage 2 |
 | Full PRD Template (13 sections) | Stage 3 |
 | One-Pager Template | Stage 3 |
 | Dev Kickoff Document | Stage 3 |
 | Roadmap Formats (Now/Next/Later, Thematic) | Stage 3 |
+| **Localization / i18n Checklist** | Stage 3 |
 | Given/When/Then Acceptance Criteria | Stage 3–4 |
 | Epic → Story → Task Decomposition | Stage 4 |
 | INVEST Criteria | Stage 4 |
-| 3D Estimation (Technical × Domain × Uncertainty) | Stage 4–5 |
+| Fibonacci SP + 3D Estimation (Technical × Domain × Uncertainty) | Stage 4–5 |
+| **Design Handoff & Review Process** (Design QA, Figma guidelines) | Stage 4 |
+| **Tracker Export** (Jira CSV, Linear CSV, Notion Markdown) | Stage 4 |
 | Experiment Design + Pre-commitment | Stage 4 |
 | Sprint Capacity Planning | Stage 5 |
 | PM Review Checklist | Stage 5 |

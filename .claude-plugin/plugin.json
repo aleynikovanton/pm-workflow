@@ -1,8 +1,8 @@
 {
   "name": "pm-workflow",
   "displayName": "PM Workflow Orchestrator",
-  "version": "1.0.0",
-  "description": "Full Product Manager workflow: Discovery → Strategy → PRD → Execution → Sprint Planning. Orchestrates 5 stages with 4 modes via /pm command.",
+  "version": "2.0.0",
+  "description": "Full Product Manager workflow: Discovery → Strategy → PRD → Execution → Sprint Planning. Orchestrates 5 stages with 4 modes and 4 project types via /pm command. Includes PMF assessment, stakeholder management (RACI), pricing frameworks, design handoff, tracker export (Jira/Linear/Notion), and 30+ PM frameworks.",
   "author": {
     "name": "PM Workflow"
   },

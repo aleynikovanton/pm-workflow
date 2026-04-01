@@ -22,6 +22,67 @@ Start here when:
 
 ---
 
+## Pre-Discovery: Existing Artifacts Check
+
+Before starting research from scratch, ask the user if they already have any of the following artifacts. This saves time and ensures we build on existing data rather than duplicating work.
+
+**Ask the user:**
+> "Do you have any existing artifacts we can use as input? Select all that apply, or skip if starting from scratch."
+
+**Possible artifact types:**
+- **User interview transcripts / notes** — Previous CustDev sessions, call recordings, interview summaries
+- **Analytics data / dashboards** — Product analytics exports, funnel data, retention curves, cohort reports
+- **Support tickets / NPS feedback** — Zendesk exports, Intercom conversations, NPS survey results, app store reviews
+- **Competitive analysis** — Existing competitor research, market reports, industry benchmarks
+- **Stakeholder briefs / feature requests** — Internal documents describing the need, Slack threads, email chains
+- **Survey results** — Previously conducted surveys with quantitative data
+- **Existing PRD / spec / one-pager** — Earlier versions of requirements or product briefs
+- **Design artifacts** — Wireframes, mockups, prototypes, user flow diagrams
+- **Technical documentation** — Architecture diagrams, API docs, system constraints
+
+**If artifacts are provided:**
+1. Read and analyze each artifact
+2. Extract relevant findings into the appropriate sections below (pain points → Part 1, JTBD data → Part 2, etc.)
+3. Note the source and date of each artifact in the output — older data may need revalidation
+4. Identify gaps — what questions remain unanswered despite existing data?
+
+**If no artifacts exist:** Proceed with the full discovery flow as described below.
+
+---
+
+## Discovery Track Selection
+
+Check `PROJECT_TYPE` from `_workspace/00_context.md` and apply the appropriate discovery track. Each track adjusts the research focus while using the same core frameworks below.
+
+### Track: Product (B2C/B2B SaaS)
+Full discovery flow as described below. All sections apply. Focus on end-user pain points, market opportunity, and competitive positioning.
+
+### Track: Enterprise B2B
+Additional focus areas:
+- **Buying committee mapping** — Identify all decision-makers: Economic Buyer, Technical Evaluator, Champion, End User, Blocker
+- **Procurement flow** — Document the buying process: RFP/RFI requirements, security questionnaire needs, legal/compliance review steps
+- **Multi-stakeholder pain points** — Interview at least 2 levels (end user + manager/buyer) — their problems are different
+- **Integration requirements** — Map existing enterprise stack (SSO, SIEM, data residency needs)
+- **Compliance & regulatory** — GDPR, SOC2, HIPAA, ISO 27001 — identify which apply
+
+### Track: Outsource / Agency
+Additional focus areas:
+- **Client requirement clarification** — Document client's stated requirements vs. actual needs (they often diverge)
+- **Acceptance criteria alignment** — Get explicit sign-off criteria before starting work
+- **Change request process** — Define how scope changes are handled (impact assessment template, approval flow)
+- **Communication protocol** — Reporting frequency, escalation paths, demo schedule
+- **Client's existing ecosystem** — Tech stack constraints, brand guidelines, existing integrations
+
+### Track: Internal System / Dashboard
+Additional focus areas:
+- **Internal user workflow mapping** — Shadow 2-3 users through their actual daily workflow
+- **Current tool audit** — What spreadsheets, scripts, manual processes does this replace?
+- **Data source inventory** — Map all data sources, access permissions, update frequencies
+- **Operational metrics** — What does the team measure today? What can't they measure but need to?
+- **Integration mapping** — Internal APIs, databases, third-party services that must connect
+
+---
+
 ## Part 1 — Qualitative Research (CustDev Interviews)
 
 ### Interview Protocol (45–60 min)
