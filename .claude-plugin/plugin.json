@@ -1,0 +1,10 @@
+{
+  "name": "pm-workflow",
+  "displayName": "PM Workflow Orchestrator",
+  "version": "1.0.0",
+  "description": "Full Product Manager workflow: Discovery → Strategy → PRD → Execution → Sprint Planning. Orchestrates 5 stages with 4 modes via /pm command.",
+  "author": {
+    "name": "PM Workflow"
+  },
+  "keywords": ["product-management", "prd", "discovery", "strategy", "sprint", "orchestration"]
+}
