@@ -1,114 +1,119 @@
 # PM Workflow Orchestrator
 
-A Claude Code plugin that guides you through the full Product Manager pipeline — from problem discovery to sprint planning — in one integrated workflow.
+> 🇷🇺 Русская версия плагина. Эта ветка — полный перевод всех инструкций, скиллов и описаний на русский язык.
+
+Плагин для Claude Code, проводящий через полный пайплайн Product Manager — от discovery проблемы до планирования спринта — в одном интегрированном рабочем процессе.
 
 ```
 Discovery → Strategy → PRD → User Stories → Sprint Plan
 ```
 
-## What It Does
+## Что он делает
 
-The plugin provides a `/pm` command that orchestrates 5 PM stages sequentially, with file-based state passing between stages. Each stage reads the output of all previous stages, ensuring consistency and traceability across the entire product lifecycle.
+Плагин предоставляет команду `/pm`, которая последовательно оркестрирует 5 PM-стадий с передачей состояния между стадиями через файлы. Каждая стадия читает выход всех предыдущих, обеспечивая согласованность и трассируемость по всему жизненному циклу продукта.
 
-### The 5 Stages
+### 5 стадий
 
-| Stage | What Happens | Output File |
-|-------|-------------|-------------|
-| **1. Discovery** | Problem definition, user research, JTBD, competitive analysis, existing artifacts analysis | `_workspace/01_research.md` |
-| **2. Strategy** | OKR alignment, RICE scoring, MoSCoW, PMF assessment, stakeholder management, pricing | `_workspace/02_strategy.md` |
-| **3. PRD** | Full product requirements document (13 sections + localization checklist) | `_workspace/03_prd.md` |
-| **4. Execution** | Epics, user stories, design handoff, tracker export (Jira/Linear/Notion) | `_workspace/04_user_stories.md` |
-| **5. Sprint** | Sprint goal, capacity planning, backlog, retro template | `_workspace/05_sprint.md` |
+| Стадия | Что происходит | Выходной файл |
+|--------|-----------------|----------------|
+| **1. Discovery** | Определение проблемы, пользовательское исследование, JTBD, конкурентный анализ, анализ существующих артефактов | `_workspace/01_research.md` |
+| **2. Strategy** | OKR alignment, скоринг RICE, MoSCoW, оценка PMF, управление стейкхолдерами, pricing | `_workspace/02_strategy.md` |
+| **3. PRD** | Полный product requirements document (13 секций + чеклист локализации) | `_workspace/03_prd.md` |
+| **4. Execution** | Эпики, user stories, design handoff, экспорт в трекеры (Jira/Linear/Notion) | `_workspace/04_user_stories.md` |
+| **5. Sprint** | Цель спринта, capacity planning, бэклог, шаблон retro | `_workspace/05_sprint.md` |
 
-### 4 Project Types
+### 4 типа проектов
 
-Before the pipeline starts, select your project type — this determines which discovery tracks, frameworks, and templates are applied:
+Перед запуском пайплайна выбери тип проекта — это определяет, какие discovery-треки, фреймворки и шаблоны будут применяться:
 
-| Project Type | Focus |
+| Тип проекта | Фокус |
 |-------------|-------|
-| **Product (B2C/B2B SaaS)** | Full discovery with JTBD, CustDev, PMF assessment, competitive analysis |
-| **Enterprise B2B** | Buying committee mapping, procurement flow, compliance, stakeholder management (RACI, Power/Interest) |
-| **Outsource / Agency** | Client requirement clarification, acceptance criteria alignment, change request process |
-| **Internal System / Dashboard** | Workflow optimization, internal user interviews, integration mapping, operational metrics |
+| **Product (B2C/B2B SaaS)** | Полный discovery с JTBD, CustDev, оценкой PMF, конкурентным анализом |
+| **Enterprise B2B** | Маппинг buying committee, процесс закупки, комплаенс, управление стейкхолдерами (RACI, Power/Interest) |
+| **Outsource / Agency** | Уточнение требований клиента, согласование acceptance criteria, процесс change request |
+| **Internal System / Dashboard** | Оптимизация workflow, интервью внутренних пользователей, маппинг интеграций, операционные метрики |
 
-### 4 Orchestration Modes
+### 4 режима оркестрации
 
-| Mode | Description |
-|------|-------------|
-| **Solo Sprint** | Switches to a different expert persona at each stage (researcher → strategist → PRD writer → tech analyst → scrum master) |
-| **Skill Chain** | Sequential skill execution without persona switching — clean data hand-off |
-| **Domain Deep-Dive** | Single Senior PM voice across all stages |
-| **Multi-Agent Handoff** | A dedicated reviewer agent validates each stage output before proceeding (max 2 review iterations) |
+| Режим | Описание |
+|-------|----------|
+| **Solo Sprint** | Переключает экспертную персону на каждой стадии (исследователь → стратег → автор PRD → технический аналитик → скрам-мастер) |
+| **Skill Chain** | Последовательное выполнение скиллов без смены персон — чистая передача данных |
+| **Domain Deep-Dive** | Единый голос Senior PM на всех стадиях |
+| **Multi-Agent Handoff** | Специальный агент-ревьюер валидирует результат каждой стадии до перехода дальше (максимум 2 итерации ревью) |
 
 ---
 
-## Installation
+## Установка
 
-### For Claude Code (CLI)
+### Для Claude Code (CLI)
 
-1. **Clone the repository:**
+1. **Склонируй репозиторий:**
 
 ```bash
 git clone https://github.com/aleynikovanton/pm-workflow.git
+# Для русской версии переключись на ветку:
+cd pm-workflow
+git checkout russian-translation
 ```
 
-2. **Copy the plugin to your Claude Code plugins directory:**
+2. **Скопируй плагин в директорию плагинов Claude Code:**
 
 ```bash
-# Create the plugins directory if it doesn't exist
+# Создай директорию плагинов, если её нет
 mkdir -p ~/.claude/plugins/local/
 
-# Copy the plugin
+# Скопируй плагин
 cp -r pm-workflow ~/.claude/plugins/local/pm-workflow
 ```
 
-3. **Verify the installation:**
+3. **Проверь установку:**
 
 ```bash
 ls ~/.claude/plugins/local/pm-workflow/.claude-plugin/plugin.json
 ```
 
-If the file exists, the plugin is installed correctly.
+Если файл существует, плагин установлен корректно.
 
-4. **Restart Claude Code** (or start a new session). The plugin will be auto-detected.
+4. **Перезапусти Claude Code** (или начни новую сессию). Плагин подхватится автоматически.
 
-5. **Test it** — type `/pm` in any Claude Code session.
+5. **Проверь работу** — набери `/pm` в любой сессии Claude Code.
 
-### For Claude Code in Cursor / VS Code
+### Для Claude Code в Cursor / VS Code
 
-The same steps apply — Claude Code in IDE mode uses the same `~/.claude/plugins/local/` directory.
+Те же самые шаги — Claude Code в IDE использует ту же директорию `~/.claude/plugins/local/`.
 
 ```bash
 mkdir -p ~/.claude/plugins/local/
 cp -r pm-workflow ~/.claude/plugins/local/pm-workflow
 ```
 
-Restart the IDE or open a new Claude Code session.
+Перезапусти IDE или открой новую сессию Claude Code.
 
-### For Claude Cowork (claude.ai/cowork)
+### Для Claude Cowork (claude.ai/cowork)
 
-> **Note:** Claude Cowork plugin support may vary. As of April 2026, the recommended approach:
+> **Замечание:** Поддержка плагинов в Claude Cowork может отличаться. По состоянию на апрель 2026 рекомендуется следующий подход:
 
-1. **Clone the repository:**
+1. **Склонируй репозиторий:**
 
 ```bash
 git clone https://github.com/aleynikovanton/pm-workflow.git
 ```
 
-2. **In your Cowork project**, add the plugin by pointing to the local path:
-   - Open **Project Settings** → **Plugins** → **Add Local Plugin**
-   - Browse to the cloned `pm-workflow` directory
-   - Cowork will detect the `.claude-plugin/plugin.json` manifest automatically
+2. **В своём Cowork-проекте** добавь плагин, указав локальный путь:
+   - Открой **Project Settings** → **Plugins** → **Add Local Plugin**
+   - Перейди в клонированную директорию `pm-workflow`
+   - Cowork автоматически обнаружит манифест `.claude-plugin/plugin.json`
 
-3. **Alternative — manual setup (if local plugin import is unavailable):**
-   - Create a folder `pm-workflow` inside your Cowork project
-   - Copy all files from this repository into that folder
-   - The skills will auto-activate based on their description triggers (e.g., saying "write a PRD" will activate the PRD writing skill)
-   - The `/pm` command may not be available — instead, start by saying: *"Start the PM workflow pipeline"*
+3. **Альтернатива — ручная настройка (если импорт локального плагина недоступен):**
+   - Создай папку `pm-workflow` внутри своего Cowork-проекта
+   - Скопируй все файлы из этого репозитория туда
+   - Скиллы автоматически активируются по триггерам в description (например, фраза «напиши PRD» активирует скилл написания PRD)
+   - Команда `/pm` может быть недоступна — вместо этого начни с: *«Запусти PM workflow-пайплайн»*
 
-4. **Verify** by asking Claude: *"What PM skills do you have available?"* — it should list all 5 stages plus the orchestrator.
+4. **Проверь**, спросив Claude: *«Какие PM-скиллы у тебя доступны?»* — он должен перечислить все 5 стадий плюс оркестратор.
 
-### Uninstalling
+### Удаление
 
 ```bash
 rm -rf ~/.claude/plugins/local/pm-workflow
@@ -116,225 +121,225 @@ rm -rf ~/.claude/plugins/local/pm-workflow
 
 ---
 
-## Usage
+## Использование
 
-### Quick Start
+### Быстрый старт
 
-1. Navigate to any project directory (this is where `_workspace/` will be created):
+1. Перейди в любую директорию проекта (здесь будет создан `_workspace/`):
 
 ```bash
 cd ~/my-project
 ```
 
-2. In Claude Code, type:
+2. В Claude Code набери:
 
 ```
 /pm
 ```
 
-3. Claude will ask you to:
-   - **Select a mode** (mandatory — the pipeline won't start without it)
-   - **Select a project type** (Product / Enterprise B2B / Outsource / Internal System)
-   - **Select a starting stage** (default: Stage 1)
-   - **Describe your product/feature**
+3. Claude попросит тебя:
+   - **Выбрать режим** (обязательно — пайплайн не стартует без этого)
+   - **Выбрать тип проекта** (Product / Enterprise B2B / Outsource / Internal System)
+   - **Выбрать стартовую стадию** (по умолчанию: Стадия 1)
+   - **Описать свой продукт/фичу**
 
-4. The pipeline runs through each stage, saving outputs to `_workspace/`.
+4. Пайплайн проходит через каждую стадию, сохраняя выходы в `_workspace/`.
 
-### Using Individual Skills (Without the Full Pipeline)
+### Использование отдельных скиллов (без полного пайплайна)
 
-You don't have to run the entire pipeline. Each skill activates independently based on what you ask:
+Не обязательно запускать весь пайплайн. Каждый скилл активируется самостоятельно в зависимости от запроса:
 
-| What You Say | Skill That Activates |
-|-------------|---------------------|
-| "Help me define the problem" | Problem Definition (Stage 1) |
-| "Prioritize features with RICE" | Strategy & Prioritization (Stage 2) |
-| "Write a PRD" | PRD Writing (Stage 3) |
-| "Break this down into user stories" | Execution & User Stories (Stage 4) |
-| "Plan the sprint" | Sprint Planning (Stage 5) |
+| Что ты говоришь | Какой скилл активируется |
+|------------------|---------------------------|
+| «Помоги определить проблему» | Problem Definition (Стадия 1) |
+| «Приоритизируй фичи через RICE» | Strategy & Prioritization (Стадия 2) |
+| «Напиши PRD» | PRD Writing (Стадия 3) |
+| «Разбей это на User Stories» | Execution & User Stories (Стадия 4) |
+| «Спланируй спринт» | Sprint Planning (Стадия 5) |
 
-### Resuming a Pipeline
+### Возобновление пайплайна
 
-The plugin supports flexible start. If you've already completed some stages:
+Плагин поддерживает гибкий старт. Если часть стадий уже завершена:
 
-1. Run `/pm` again
-2. When asked about the starting stage, pick the stage you want to continue from
-3. Claude will read all existing `_workspace/` files as context
+1. Запусти `/pm` снова
+2. При вопросе о стартовой стадии выбери ту, с которой хочешь продолжить
+3. Claude прочитает все существующие файлы `_workspace/` как контекст
 
-You can also **manually edit** any `_workspace/*.md` file between stages to correct or enrich data before the next stage runs.
+Также можно **вручную отредактировать** любой файл `_workspace/*.md` между стадиями, чтобы поправить или обогатить данные до запуска следующей стадии.
 
-### Mode Recommendations
+### Рекомендации по выбору режима
 
-| Situation | Recommended Mode |
-|-----------|-----------------|
-| First time using the plugin | **Solo Sprint** — the persona switches help you understand each stage's purpose |
-| You want clean, no-frills output | **Skill Chain** — just data, no role-playing |
-| You are an experienced PM and want a peer | **Domain Deep-Dive** — single Senior PM voice |
-| You are building a critical feature and want QA | **Multi-Agent Handoff** — automatic review after each stage |
+| Ситуация | Рекомендуемый режим |
+|----------|----------------------|
+| Первый раз используешь плагин | **Solo Sprint** — смена персон помогает понять назначение каждой стадии |
+| Нужен чистый вывод без украшательств | **Skill Chain** — просто данные, без ролевой игры |
+| Ты опытный PM и хочешь равного собеседника | **Domain Deep-Dive** — единый голос Senior PM |
+| Строишь критичную фичу и нужно QA | **Multi-Agent Handoff** — автоматический ревью после каждой стадии |
 
 ---
 
-## Workspace Structure
+## Структура Workspace
 
-After running `/pm`, a `_workspace/` directory is created in your current working directory:
+После запуска `/pm` в текущей рабочей директории создаётся `_workspace/`:
 
 ```
 _workspace/
-├── 00_context.md        # Session metadata: mode, project type, start stage, product description
-├── 01_research.md       # Stage 1 → Discovery & Problem Definition
-├── 02_strategy.md       # Stage 2 → Strategy & Prioritization
-├── 03_prd.md            # Stage 3 → Product Requirements Document
-├── 04_user_stories.md   # Stage 4 → Epics, Stories, Acceptance Criteria
-├── 05_sprint.md         # Stage 5 → Sprint Plan, Backlog, Review Templates
-└── review_log.md        # Review iterations (Multi-Agent Handoff mode only)
+├── 00_context.md        # Метаданные сессии: режим, тип проекта, стартовая стадия, описание продукта
+├── 01_research.md       # Стадия 1 → Discovery и определение проблемы
+├── 02_strategy.md       # Стадия 2 → Стратегия и приоритизация
+├── 03_prd.md            # Стадия 3 → Product Requirements Document
+├── 04_user_stories.md   # Стадия 4 → Эпики, истории, acceptance criteria
+├── 05_sprint.md         # Стадия 5 → План спринта, бэклог, шаблоны ревью
+└── review_log.md        # Итерации ревью (только в режиме Multi-Agent Handoff)
 ```
 
-Each file is self-contained markdown — you can share them with your team, paste into Notion/Confluence, or commit to your repo.
+Каждый файл — самодостаточный markdown. Можно делиться с командой, вставлять в Notion/Confluence или коммитить в репозиторий.
 
 ---
 
 ## Troubleshooting
 
-### The `/pm` command is not recognized
+### Команда `/pm` не распознаётся
 
-- **Check the plugin path:** The plugin must be at `~/.claude/plugins/local/pm-workflow/` with the `.claude-plugin/plugin.json` file inside.
-- **Restart Claude Code** — plugins are loaded at session start.
-- **Check file permissions:** Run `ls -la ~/.claude/plugins/local/pm-workflow/.claude-plugin/plugin.json` — the file must be readable.
+- **Проверь путь к плагину:** плагин должен лежать в `~/.claude/plugins/local/pm-workflow/`, а внутри — файл `.claude-plugin/plugin.json`.
+- **Перезапусти Claude Code** — плагины грузятся при старте сессии.
+- **Проверь права на файлы:** `ls -la ~/.claude/plugins/local/pm-workflow/.claude-plugin/plugin.json` — файл должен быть читаем.
 
-### Claude doesn't switch personas in Solo Sprint mode
+### Claude не переключает персоны в режиме Solo Sprint
 
-- This is normal for **Skill Chain** and **Domain Deep-Dive** modes — only Solo Sprint uses persona switching.
-- If you selected Solo Sprint but don't see persona announcements, try saying: *"Switch to the next stage persona"*.
+- Это нормально для режимов **Skill Chain** и **Domain Deep-Dive** — только Solo Sprint использует смену персон.
+- Если выбрал Solo Sprint, но не видишь объявлений персон, попробуй сказать: *«Переключись на персону следующей стадии»*.
 
-### A stage produces incomplete or low-quality output
+### Стадия выдаёт неполный или низкокачественный результат
 
-- **Re-run the specific stage:** Run `/pm` and select the stage you want to redo.
-- **Enrich the input:** Open the previous stage's `_workspace/0X_*.md` file, add more detail, then re-run the current stage.
-- **Use Multi-Agent Handoff mode** — the reviewer agent will catch quality issues and request revisions automatically.
+- **Перезапусти конкретную стадию:** запусти `/pm` и выбери стадию, которую хочешь переделать.
+- **Обогати вход:** открой файл предыдущей стадии `_workspace/0X_*.md`, добавь деталей, затем перезапусти текущую стадию.
+- **Используй режим Multi-Agent Handoff** — агент-ревьюер поймает проблемы качества и автоматически запросит правки.
 
-### The pipeline interrupted mid-stage (you closed the session, context ran out, etc.)
+### Пайплайн прервался посреди стадии (закрыл сессию, закончился контекст и т.д.)
 
-**Don't worry — your work is saved.** All completed stage files remain in `_workspace/`.
+**Не переживай — твоя работа сохранена.** Все завершённые файлы стадий остаются в `_workspace/`.
 
-To resume:
-1. Start a new Claude Code session
-2. `cd` to the same project directory
-3. Run `/pm`
-4. Select the same mode
-5. Choose the stage where you left off — Claude will read all previous files as context
+Чтобы возобновить:
+1. Открой новую сессию Claude Code
+2. `cd` в ту же директорию проекта
+3. Запусти `/pm`
+4. Выбери тот же режим
+5. Выбери стадию, на которой остановился — Claude прочитает все предыдущие файлы как контекст
 
-**Important:** If a stage was interrupted before its output file was saved, you'll need to re-run that stage from scratch. Check which `_workspace/0X_*.md` files exist to know where you are.
+**Важно:** Если стадия была прервана до сохранения выходного файла, эту стадию придётся перезапустить с нуля. Проверь, какие файлы `_workspace/0X_*.md` существуют, чтобы понять, где ты.
 
-### The review loop keeps failing in Multi-Agent Handoff mode
+### Цикл ревью постоянно фейлит в режиме Multi-Agent Handoff
 
-The reviewer agent allows a maximum of **2 revision iterations** per stage. If a stage still fails after 2 reviews:
+Агент-ревьюер допускает максимум **2 итерации правок** на стадию. Если после 2 ревью стадия всё ещё проваливается:
 
-1. Claude will notify you and ask whether to continue or fix manually
-2. You can:
-   - **Continue anyway** — proceed to the next stage (at your own risk)
-   - **Fix manually** — open the `_workspace/0X_*.md` file, address the reviewer's feedback, and re-run the stage
-3. All review feedback is logged in `_workspace/review_log.md`
+1. Claude уведомит тебя и спросит — продолжать или чинить вручную
+2. Варианты:
+   - **Продолжить всё равно** — перейти на следующую стадию (на свой риск)
+   - **Починить вручную** — открыть файл `_workspace/0X_*.md`, учесть фидбек ревьюера и перезапустить стадию
+3. Весь фидбек логируется в `_workspace/review_log.md`
 
-### I want to start from Stage 3 but Stages 1–2 files don't exist
+### Хочу начать со Стадии 3, но файлов Стадий 1–2 нет
 
-If you select a mid-pipeline stage without the required dependency files, Claude will warn you. Your options:
+Если выбираешь стадию в середине пайплайна без нужных зависимых файлов, Claude предупредит. Варианты:
 
-1. **Provide information manually** — Claude will ask you to describe the problem, strategy, etc., and populate the missing context inline
-2. **Start from Stage 1** — run the full pipeline from the beginning
-3. **Create the files yourself** — write `_workspace/01_research.md` and `_workspace/02_strategy.md` manually following the templates, then start from Stage 3
+1. **Ввести информацию вручную** — Claude попросит описать проблему, стратегию и т.д. и заполнит недостающий контекст на ходу
+2. **Начать со Стадии 1** — пройти полный пайплайн с начала
+3. **Создать файлы самостоятельно** — написать `_workspace/01_research.md` и `_workspace/02_strategy.md` вручную по шаблонам, затем стартовать со Стадии 3
 
-### The output is in the wrong language
+### Вывод на неправильном языке
 
-The plugin responds in whatever language you use. If you write in English, outputs will be in English. If you write in Spanish, outputs will be in Spanish.
+Плагин отвечает на том языке, на котором ты пишешь. Если пишешь по-английски — выход будет на английском. Если по-русски — на русском.
 
-To force a specific language, add to your initial product description: *"Please produce all outputs in [language]."*
+Чтобы принудительно задать язык, добавь в первоначальное описание продукта: *«Пожалуйста, выдай все результаты на [язык]»*.
 
-### Claude says it doesn't know about PM frameworks (RICE, MoSCoW, JTBD, etc.)
+### Claude говорит, что не знает про PM-фреймворки (RICE, MoSCoW, JTBD и т.д.)
 
-This shouldn't happen if the plugin is installed correctly — the skills contain all framework definitions. If it does:
+Этого не должно быть, если плагин установлен корректно — все определения фреймворков есть в скиллах. Если всё же случилось:
 
-1. Check that the `skills/` directory has all 6 subdirectories
-2. Try explicitly invoking the skill: *"Use the pm-strategy skill to run RICE scoring"*
-3. Reinstall the plugin
+1. Проверь, что в директории `skills/` лежат все 6 поддиректорий
+2. Попробуй явно позвать скилл: *«Используй скилл pm-strategy для скоринга RICE»*
+3. Переустанови плагин
 
 ---
 
-## Plugin Architecture
+## Архитектура плагина
 
 ```
 pm-workflow/
 ├── .claude-plugin/
-│   └── plugin.json              # Plugin manifest
+│   └── plugin.json              # Манифест плагина
 ├── commands/
-│   └── pm.md                    # /pm — main pipeline orchestrator
+│   └── pm.md                    # /pm — главный оркестратор пайплайна
 ├── skills/
-│   ├── pm-orchestrator/SKILL.md # Auto-activates on PM-related prompts
-│   ├── problem-definition/SKILL.md  # Stage 1: Discovery
-│   ├── pm-strategy/SKILL.md         # Stage 2: Strategy
-│   ├── writing-prds/SKILL.md        # Stage 3: PRD
-│   ├── pm-execution/SKILL.md        # Stage 4: User Stories
-│   └── sprint-planning/SKILL.md     # Stage 5: Sprint
+│   ├── pm-orchestrator/SKILL.md # Автоактивируется на PM-запросах
+│   ├── problem-definition/SKILL.md  # Стадия 1: Discovery
+│   ├── pm-strategy/SKILL.md         # Стадия 2: Стратегия
+│   ├── writing-prds/SKILL.md        # Стадия 3: PRD
+│   ├── pm-execution/SKILL.md        # Стадия 4: User Stories
+│   └── sprint-planning/SKILL.md     # Стадия 5: Sprint
 └── agents/
-    ├── user-researcher.md       # Solo Sprint: Stage 1 persona
-    ├── strategist.md            # Solo Sprint: Stage 2 persona
-    ├── prd-writer.md            # Solo Sprint: Stage 3 persona
-    ├── tech-liaison.md          # Solo Sprint: Stage 4 persona
-    └── pm-reviewer.md           # Multi-Agent Handoff: QA reviewer
+    ├── user-researcher.md       # Solo Sprint: персона Стадии 1
+    ├── strategist.md            # Solo Sprint: персона Стадии 2
+    ├── prd-writer.md            # Solo Sprint: персона Стадии 3
+    ├── tech-liaison.md          # Solo Sprint: персона Стадии 4
+    └── pm-reviewer.md           # Multi-Agent Handoff: QA-ревьюер
 ```
 
-### How It Works
+### Как это работает
 
-1. **Commands** (`/pm`) — entry point that orchestrates the full pipeline
-2. **Skills** — contain the frameworks, templates, and domain knowledge for each stage
-3. **Agents** — specialized personas used in Solo Sprint and Multi-Agent Handoff modes
-4. **Workspace** (`_workspace/`) — file-based state passing; each stage reads previous outputs and writes its own
-
----
-
-## Frameworks Included
-
-The plugin embeds production-grade PM frameworks directly in the skills:
-
-| Framework | Used In |
-|-----------|---------|
-| CustDev Interview Protocol | Stage 1 |
-| Jobs-to-be-Done (JTBD) — 3 dimensions | Stage 1 |
-| Job Map (8-step ODI) | Stage 1 |
-| User Journey Mapping | Stage 1 |
-| Assumption Mapping (4 categories) | Stage 1 |
-| Competitive Analysis + Signal Tracker | Stage 1 |
-| **Discovery Tracks** (Product / Enterprise B2B / Outsource / Internal) | Stage 1 |
-| **Existing Artifacts Check** (interviews, analytics, surveys, etc.) | Stage 1 |
-| OKR Alignment + Anti-patterns | Stage 2 |
-| RICE Scoring + Strategic Alignment | Stage 2 |
-| MoSCoW Prioritization | Stage 2 |
-| Kano Model | Stage 2 |
-| AARRR / HEART / NSM Metrics | Stage 2 |
-| Portfolio Balance (Quick Win / Strategic Bet) | Stage 2 |
-| SaaS Financial Metrics | Stage 2 |
-| **Product-Market Fit Assessment** (Sean Ellis, retention, PMF stages) | Stage 2 |
-| **Stakeholder Management** (RACI, Power/Interest matrix) | Stage 2 |
-| **Pricing & Monetization** (Van Westendorp, packaging, decision tree) | Stage 2 |
-| AI Product Strategy Framework | Stage 2 |
-| Full PRD Template (13 sections) | Stage 3 |
-| One-Pager Template | Stage 3 |
-| Dev Kickoff Document | Stage 3 |
-| Roadmap Formats (Now/Next/Later, Thematic) | Stage 3 |
-| **Localization / i18n Checklist** | Stage 3 |
-| Given/When/Then Acceptance Criteria | Stage 3–4 |
-| Epic → Story → Task Decomposition | Stage 4 |
-| INVEST Criteria | Stage 4 |
-| Fibonacci SP + 3D Estimation (Technical × Domain × Uncertainty) | Stage 4–5 |
-| **Design Handoff & Review Process** (Design QA, Figma guidelines) | Stage 4 |
-| **Tracker Export** (Jira CSV, Linear CSV, Notion Markdown) | Stage 4 |
-| Experiment Design + Pre-commitment | Stage 4 |
-| Sprint Capacity Planning | Stage 5 |
-| PM Review Checklist | Stage 5 |
-| Retrospective Template (data-driven) | Stage 5 |
-| Postmortem Template | Stage 5 |
-| Devil's Advocate Check (PRD stress-test) | Review |
+1. **Commands** (`/pm`) — точка входа, оркестрирующая полный пайплайн
+2. **Skills** — содержат фреймворки, шаблоны и доменные знания для каждой стадии
+3. **Agents** — специализированные персоны, используемые в режимах Solo Sprint и Multi-Agent Handoff
+4. **Workspace** (`_workspace/`) — файловая передача состояния; каждая стадия читает предыдущие выходы и пишет свой
 
 ---
 
-## License
+## Входящие фреймворки
 
-MIT — use freely, modify as you wish, attribution appreciated.
+Плагин вшивает production-grade PM-фреймворки прямо в скиллы:
+
+| Фреймворк | Используется в |
+|-----------|-----------------|
+| CustDev Interview Protocol | Стадия 1 |
+| Jobs-to-be-Done (JTBD) — 3 измерения | Стадия 1 |
+| Job Map (8-шаговый ODI) | Стадия 1 |
+| User Journey Mapping | Стадия 1 |
+| Assumption Mapping (4 категории) | Стадия 1 |
+| Конкурентный анализ + Signal Tracker | Стадия 1 |
+| **Discovery Tracks** (Product / Enterprise B2B / Outsource / Internal) | Стадия 1 |
+| **Проверка существующих артефактов** (интервью, аналитика, опросы и т.д.) | Стадия 1 |
+| OKR Alignment + антипаттерны | Стадия 2 |
+| RICE Scoring + Strategic Alignment | Стадия 2 |
+| Приоритизация MoSCoW | Стадия 2 |
+| Модель Kano | Стадия 2 |
+| Метрики AARRR / HEART / NSM | Стадия 2 |
+| Portfolio Balance (Quick Win / Strategic Bet) | Стадия 2 |
+| SaaS Financial Metrics | Стадия 2 |
+| **Оценка Product-Market Fit** (Sean Ellis, retention, стадии PMF) | Стадия 2 |
+| **Управление стейкхолдерами** (RACI, матрица Power/Interest) | Стадия 2 |
+| **Pricing & Monetization** (Van Westendorp, packaging, дерево решений) | Стадия 2 |
+| AI Product Strategy Framework | Стадия 2 |
+| Шаблон полного PRD (13 секций) | Стадия 3 |
+| Шаблон One-Pager | Стадия 3 |
+| Dev Kickoff Document | Стадия 3 |
+| Форматы Roadmap (Now/Next/Later, тематический) | Стадия 3 |
+| **Чеклист локализации / i18n** | Стадия 3 |
+| Given/When/Then Acceptance Criteria | Стадии 3–4 |
+| Декомпозиция Epic → Story → Task | Стадия 4 |
+| Критерии INVEST | Стадия 4 |
+| Fibonacci SP + 3D-оценка (Techical × Domain × Uncertainty) | Стадии 4–5 |
+| **Design Handoff и процесс ревью** (Design QA, рекомендации по Figma) | Стадия 4 |
+| **Tracker Export** (Jira CSV, Linear CSV, Notion Markdown) | Стадия 4 |
+| Experiment Design + Pre-commitment | Стадия 4 |
+| Sprint Capacity Planning | Стадия 5 |
+| Чеклист PM Review | Стадия 5 |
+| Шаблон Retrospective (на основе данных) | Стадия 5 |
+| Шаблон Postmortem | Стадия 5 |
+| Проверка «адвокат дьявола» (стресс-тест PRD) | Review |
+
+---
+
+## Лицензия
+
+MIT — используй свободно, модифицируй как хочешь, атрибуция приветствуется.

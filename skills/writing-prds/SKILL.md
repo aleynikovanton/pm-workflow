@@ -1,272 +1,272 @@
 ---
 name: Writing PRDs
-description: This skill should be used when the user asks to "write a PRD", "create a product requirements document", "write a one-pager", "document product requirements", "create a feature spec", "write product specifications", "define success metrics", "write a dev kickoff doc", "document what we're building and why", "write product brief", or needs to convert a product idea into a formal requirements document. Activates for Stage 3 of the PM pipeline.
+description: Этот скилл активируется, когда пользователь просит «написать PRD», «создать product requirements document», «написать one-pager», «задокументировать продуктовые требования», «создать спеку фичи», «написать продуктовые спецификации», «определить метрики успеха», «написать dev kickoff doc», «задокументировать, что мы строим и почему», «написать product brief» — или когда нужно превратить продуктовую идею в формальный документ требований. Активируется для Стадии 3 PM-пайплайна.
 version: 2.0.0
 ---
 
-# Writing PRDs (Product Requirements Documents)
+# Writing PRDs (Написание Product Requirements Documents)
 
-Stage 3 of the PM pipeline. Converts problem definition (Stage 1) and strategy (Stage 2) into a concrete, actionable specification that engineering and design can execute without ambiguity.
-
----
-
-## When to Write a PRD
-
-| Condition | Document Type |
-|-----------|--------------|
-| Feature spans more than 1 sprint | Full PRD |
-| Multiple teams involved | Full PRD |
-| Stakeholder sign-off required | Full PRD |
-| Requirements unclear / high uncertainty | Full PRD |
-| Small improvement, single sprint, no cross-team work | One-Pager |
-| Technical decision requiring engineering input | RFC (Request for Comments) |
+Стадия 3 PM-пайплайна. Превращает определение проблемы (Стадия 1) и стратегию (Стадия 2) в конкретную, применимую спецификацию, которую инженерия и дизайн смогут выполнить без двусмысленностей.
 
 ---
 
-## Writing Principles
+## Когда писать PRD
 
-- **Problem before solution** — always lead with the why, never jump straight to what
-- **Specific over vague** — "increase retention by 10% in 60 days" not "improve retention"
-- **Scope is a feature** — what's out of scope is as important as what's in
-- **One North Star** — avoid metric proliferation; one primary metric, rest are guardrails
-- **Traceability** — every Functional Requirement links back to a User Story
-- **Living document** — version and date every revision; document why decisions changed
-- **Write for two audiences** — engineer who implements + executive who approves
+| Условие | Тип документа |
+|---------|----------------|
+| Фича больше 1 спринта | Полный PRD |
+| Задействовано несколько команд | Полный PRD |
+| Требуется sign-off стейкхолдеров | Полный PRD |
+| Требования неясны / высокая неопределённость | Полный PRD |
+| Небольшое улучшение, один спринт, без кросс-командной работы | One-Pager |
+| Техническое решение, требующее инженерного инпута | RFC (Request for Comments) |
 
 ---
 
-## Full PRD Template
+## Принципы написания
 
-### Header
+- **Проблема до решения** — всегда начинай с «почему», никогда не прыгай сразу к «что»
+- **Конкретное важнее расплывчатого** — «увеличить retention на 10% за 60 дней», не «улучшить retention»
+- **Скоуп — это тоже фича** — что out of scope, так же важно, как и что in scope
+- **Одна North Star** — избегай размножения метрик; одна первичная метрика, остальные — guardrails
+- **Трассируемость** — каждое функциональное требование ссылается на User Story
+- **Живой документ** — ставь версию и дату на каждую ревизию; документируй, почему решения менялись
+- **Пиши для двух аудиторий** — инженер, который реализует + руководитель, который утверждает
+
+---
+
+## Шаблон полного PRD
+
+### Заголовок
 
 ```
-# [Feature Name] — PRD
+# [Название фичи] — PRD
 
-Status: Draft / In Review / Approved / Shipped
-Author: [PM name]
-Date: [date]
-Version: 1.0
-Links: [Design file] [Tech spec] [Analytics dashboard] [Research doc]
+Статус: Draft / In Review / Approved / Shipped
+Автор: [имя PM]
+Дата: [дата]
+Версия: 1.0
+Ссылки: [Файл дизайна] [Tech spec] [Дашборд аналитики] [Документ исследования]
 ```
 
 ---
 
-### Section 1 — TL;DR *(≤3 sentences)*
+### Секция 1 — TL;DR *(≤3 предложений)*
 
-The elevator pitch. What are we building, for whom, and why now? A stakeholder who reads only this section should understand the value.
-
----
-
-### Section 2 — Context & Problem
-
-**Problem** *(1–2 sentences — pulled from `_workspace/01_research.md`, do not rewrite from scratch)*
-> Who suffers, what happens, why it matters.
-
-**Why now:**
-Justification for prioritising this over everything else — data, business goal, urgency, strategic alignment.
-
-**Target audience:**
-Specific segment + persona. Example: *"B2B SaaS sales managers (50–500 employees) managing 20+ deals simultaneously."*
-Not "all users."
+Elevator pitch. Что строим, для кого и почему сейчас? Стейкхолдер, прочитавший только эту секцию, должен понимать ценность.
 
 ---
 
-### Section 3 — Goals & Metrics
+### Секция 2 — Контекст и проблема
 
-**North Star Metric:** *One number that proves this feature succeeded.*
+**Проблема** *(1–2 предложения — взято из `_workspace/01_research.md`, не переписывай с нуля)*
+> Кто страдает, что происходит, почему это важно.
 
-| Metric | Type | Baseline | Target | Timeframe |
-|--------|------|----------|--------|-----------|
-| [North Star] | Primary | — | — | 60 days |
-| [Guardrail 1] | Must not worsen | — | ≥ current | — |
-| [Guardrail 2] | Must not worsen | — | ≥ current | — |
+**Почему сейчас:**
+Обоснование приоритизации этого выше всего остального — данные, бизнес-цель, срочность, стратегическое выравнивание.
 
-**Guardrail metrics** are metrics the feature must NOT break (e.g., retention, page load time, activation rate).
+**Целевая аудитория:**
+Конкретный сегмент + персона. Пример: *«B2B SaaS sales-менеджеры (50–500 сотрудников), ведущие 20+ сделок одновременно»*.
+Не «все пользователи».
 
 ---
 
-### Section 4 — Solution
+### Секция 3 — Цели и метрики
 
-**Concept** *(2–3 sentences)*
-What we're building and how it solves the problem. No wireframes here — those go in the design file.
+**North Star Metric:** *Одно число, доказывающее, что фича удалась.*
+
+| Метрика | Тип | Baseline | Target | Таймфрейм |
+|---------|-----|----------|--------|-----------|
+| [North Star] | Primary | — | — | 60 дней |
+| [Guardrail 1] | Не должна ухудшиться | — | ≥ текущего | — |
+| [Guardrail 2] | Не должна ухудшиться | — | ≥ текущего | — |
+
+**Guardrail-метрики** — метрики, которые фича НЕ должна сломать (например, retention, page load time, activation rate).
+
+---
+
+### Секция 4 — Решение
+
+**Концепция** *(2–3 предложения)*
+Что строим и как это решает проблему. Никаких вайрфреймов здесь — они в дизайн-файле.
 
 **User Journey — Before / After:**
 
-| Step | Before (today, with pain) | After (with new feature) |
-|------|---------------------------|--------------------------|
-| 1 | [What user does now] | [What user does instead] |
+| Шаг | До (сегодня, с болью) | После (с новой фичей) |
+|-----|------------------------|------------------------|
+| 1 | [Что пользователь делает сейчас] | [Что пользователь делает вместо этого] |
 | 2 | ... | ... |
 
-**Alternatives considered and rejected:**
-| Alternative | Why rejected |
-|-------------|-------------|
-| [Option A] | [Reason] |
+**Рассмотренные и отвергнутые альтернативы:**
+| Альтернатива | Почему отвергнута |
+|--------------|-------------------|
+| [Вариант A] | [Причина] |
 
 ---
 
-### Section 5 — User Stories *(overview level only — detail in Stage 4)*
+### Секция 5 — User Stories *(только обзорный уровень — детали в Стадии 4)*
 
-| # | User Story | Priority |
-|---|------------|----------|
-| US-1 | As a [role], I want to [action] so that [outcome] | Must |
-| US-2 | As a [role], I want to [action] so that [outcome] | Should |
-| US-3 | As a [role], I want to [action] so that [outcome] | Could |
+| # | User Story | Приоритет |
+|---|-----------|-----------|
+| US-1 | Как [роль], я хочу [действие], чтобы [результат] | Must |
+| US-2 | Как [роль], я хочу [действие], чтобы [результат] | Should |
+| US-3 | Как [роль], я хочу [действие], чтобы [результат] | Could |
 
-> Full Acceptance Criteria and edge cases are in `_workspace/04_user_stories.md` (Stage 4).
+> Полные Acceptance Criteria и крайние случаи — в `_workspace/04_user_stories.md` (Стадия 4).
 
 ---
 
-### Section 6 — Functional Requirements
+### Секция 6 — Функциональные требования
 
-Every requirement links to a User Story. MoSCoW applied per requirement.
+Каждое требование ссылается на User Story. MoSCoW применяется поштучно.
 
-| # | Requirement | Priority (MoSCoW) | Linked US |
-|---|-------------|-------------------|-----------|
-| FR-1 | [What the system must do] | Must | US-1 |
-| FR-2 | [What the system must do] | Should | US-2 |
-| FR-3 | [What the system must do] | Could | US-3 |
+| # | Требование | Приоритет (MoSCoW) | Связано с US |
+|---|-----------|--------------------|----------------|
+| FR-1 | [Что система должна делать] | Must | US-1 |
+| FR-2 | [Что система должна делать] | Should | US-2 |
+| FR-3 | [Что система должна делать] | Could | US-3 |
 
 **MoSCoW:**
-- **Must** — critical for MVP; without this, do not ship
-- **Should** — important; include if capacity allows
-- **Could** — nice to have; next iteration
-- **Won't** — explicitly out of scope this cycle
+- **Must** — критично для MVP; без этого не шипим
+- **Should** — важно; включаем, если есть capacity
+- **Could** — хорошо бы; следующая итерация
+- **Won't** — явно out of scope этого цикла
 
 ---
 
-### Section 7 — Non-Functional Requirements
+### Секция 7 — Нефункциональные требования
 
-- **Performance:** [e.g., API response < 200ms at 1000 RPS]
-- **Security:** [e.g., data encrypted at rest and in transit]
-- **Availability:** [e.g., 99.9% uptime SLA]
-- **Compatibility:** [browsers, devices, API versions]
-- **Accessibility:** [WCAG level, if applicable]
+- **Производительность:** [например, API response < 200мс при 1000 RPS]
+- **Безопасность:** [например, данные зашифрованы at rest и in transit]
+- **Доступность:** [например, SLA 99.9% uptime]
+- **Совместимость:** [браузеры, устройства, версии API]
+- **Accessibility:** [WCAG-уровень, если применимо]
 
-**Localization & Internationalization Checklist** *(fill applicable items)*
-- [ ] Supported languages: [list languages for launch and future phases]
-- [ ] RTL/LTR requirements: [does the product need right-to-left layout support?]
-- [ ] Date/time formats: [ISO 8601, locale-specific, timezone handling]
-- [ ] Number/currency formats: [decimal separators, currency symbols, formatting rules]
-- [ ] Content localization plan: [who translates, what workflow, what tools (Crowdin, Lokalise, etc.)]
-- [ ] String externalization: [all user-facing strings must be in resource files, not hardcoded]
-- [ ] Pluralization rules: [languages have different plural forms — specify handling]
-- [ ] Media/image localization: [screenshots, illustrations with text, marketing assets]
+**Чеклист локализации и интернационализации** *(заполни применимые пункты)*
+- [ ] Поддерживаемые языки: [список языков для запуска и будущих фаз]
+- [ ] Требования RTL/LTR: [нужна ли поддержка right-to-left-раскладки?]
+- [ ] Форматы даты/времени: [ISO 8601, локаль-специфичные, обработка часовых поясов]
+- [ ] Форматы чисел/валют: [десятичные разделители, символы валют, правила форматирования]
+- [ ] План локализации контента: [кто переводит, какой workflow, какие инструменты (Crowdin, Lokalise и т.п.)]
+- [ ] Externalization строк: [все пользовательские строки должны быть в resource-файлах, не хардкодом]
+- [ ] Правила плюрализации: [у языков разные формы множественного числа — укажи обработку]
+- [ ] Локализация медиа/изображений: [скриншоты, иллюстрации с текстом, маркетинговые ассеты]
 
 ---
 
-### Section 8 — Acceptance Criteria *(Must-have FRs only)*
+### Секция 8 — Acceptance Criteria *(только для Must-have FR)*
 
-Key scenarios for Must-have Functional Requirements. Full AC with all edge cases in Stage 4.
+Ключевые сценарии для Must-have функциональных требований. Полные AC со всеми крайними случаями — в Стадии 4.
 
-**FR-1: [Requirement name]**
+**FR-1: [Название требования]**
 ```
-Given: [precondition / context]
-When:  [user or system action]
-Then:  [expected outcome]
-And:   [additional outcome if needed]
+Given: [предусловие / контекст]
+When:  [действие пользователя или системы]
+Then:  [ожидаемый результат]
+And:   [дополнительный результат, если нужен]
 ```
 
-**Edge cases to cover:**
-- What happens on error?
-- What shows in the empty state?
-- What at boundary/limit values?
+**Крайние случаи для покрытия:**
+- Что при ошибке?
+- Что в пустом состоянии?
+- Что при граничных / лимитных значениях?
 
 ---
 
-### Section 9 — Out of Scope
+### Секция 9 — Out of Scope
 
-Explicitly list what is NOT included in this version. This prevents scope creep and misaligned expectations.
+Явно перечисли, что НЕ включено в эту версию. Это предотвращает расползание скоупа и рассогласование ожиданий.
 
-- [ ] [Feature / scenario] — deferred to next iteration
-- [ ] [Integration] — separate project
-
----
-
-### Section 10 — Dependencies & Risks
-
-**Dependencies:**
-| Team / Service | What is needed | Owner | Due |
-|----------------|---------------|-------|-----|
-| [Team] | [Deliverable] | [Name] | [Date] |
-
-**Risks:**
-| Risk | Probability | Impact | Mitigation |
-|------|-------------|--------|-----------|
-| [Risk 1] | High/Med/Low | High/Med/Low | [Action] |
+- [ ] [Фича / сценарий] — отложено до следующей итерации
+- [ ] [Интеграция] — отдельный проект
 
 ---
 
-### Section 11 — Open Questions
+### Секция 10 — Зависимости и риски
 
-| Question | Owner | Due | Status |
-|----------|-------|-----|--------|
-| [Question] | [Name] | [Date] | Open |
+**Зависимости:**
+| Команда / Сервис | Что нужно | Владелец | Дедлайн |
+|------------------|-----------|----------|---------|
+| [Команда] | [Результат] | [Имя] | [Дата] |
 
-All questions must be resolved before Stage 4 begins.
-
----
-
-### Section 12 — Change History
-
-| Version | Date | Author | Change |
-|---------|------|--------|--------|
-| 1.0 | — | — | First draft |
+**Риски:**
+| Риск | Вероятность | Влияние | Mitigation |
+|------|--------------|---------|------------|
+| [Риск 1] | High/Med/Low | High/Med/Low | [Действие] |
 
 ---
 
-### Section 13 — Appendix
+### Секция 11 — Open Questions
 
-Links to: research doc (`_workspace/01_research.md`), strategy doc (`_workspace/02_strategy.md`), design files, analytics, competitive analysis.
+| Вопрос | Владелец | Дедлайн | Статус |
+|--------|----------|---------|--------|
+| [Вопрос] | [Имя] | [Дата] | Open |
+
+Все вопросы должны быть решены до начала Стадии 4.
 
 ---
 
-## One-Pager Template *(for small single-sprint features)*
+### Секция 12 — Change History
+
+| Версия | Дата | Автор | Изменение |
+|--------|------|-------|-----------|
+| 1.0 | — | — | Первый черновик |
+
+---
+
+### Секция 13 — Appendix
+
+Ссылки на: research doc (`_workspace/01_research.md`), strategy doc (`_workspace/02_strategy.md`), дизайн-файлы, аналитику, конкурентный анализ.
+
+---
+
+## Шаблон One-Pager *(для небольших фич на один спринт)*
 
 ```markdown
-## [Feature Name] — One-Pager
+## [Название фичи] — One-Pager
 
-**Problem:** [1 sentence]
-**Solution:** [1–2 sentences]
-**Users affected:** [segment + estimated size]
-**Success metric:** [single KPI with target]
-**Effort estimate:** [S / M / L / XL]
-**MoSCoW breakdown:** Must: [...] / Should: [...] / Won't: [...]
-**Target launch / sprint:**
-**Open questions:** [list]
+**Проблема:** [1 предложение]
+**Решение:** [1–2 предложения]
+**Затронутые пользователи:** [сегмент + оценка размера]
+**Метрика успеха:** [единственный KPI с target'ом]
+**Оценка усилий:** [S / M / L / XL]
+**Разбивка по MoSCoW:** Must: [...] / Should: [...] / Won't: [...]
+**Целевой запуск / спринт:**
+**Открытые вопросы:** [список]
 ```
 
 ---
 
-## Dev Kickoff Document *(lightweight handoff for sprint start)*
+## Dev Kickoff-документ *(лёгкая передача для старта спринта)*
 
-After PRD is approved, produce a 1-page kickoff doc for the engineering team:
+После утверждения PRD сделай 1-страничный kickoff-документ для инженерной команды:
 
 ```markdown
-## Kickoff: [Feature Name]
+## Kickoff: [Название фичи]
 
-**Goal in one sentence:** [why we're doing this]
+**Цель в одном предложении:** [зачем мы это делаем]
 
-**What we're building (MVP scope):**
-- [Requirement 1]
-- [Requirement 2]
+**Что мы строим (скоуп MVP):**
+- [Требование 1]
+- [Требование 2]
 
-**What we're NOT building now:**
-- [Item 1]
+**Что мы НЕ строим сейчас:**
+- [Пункт 1]
 
-**Key Acceptance Criteria:**
-[Only the most critical Must-have scenarios — no edge cases here]
+**Ключевые Acceptance Criteria:**
+[Только самые критичные Must-have-сценарии — никаких крайних случаев здесь]
 
-**Success metric:** [one, measurable]
+**Метрика успеха:** [одна, измеримая]
 
-**Target sprint / deadline:**
+**Целевой спринт / дедлайн:**
 
-**Open questions for the team:**
-1. [Question]
+**Открытые вопросы к команде:**
+1. [Вопрос]
 ```
 
 ---
 
-## Acceptance Criteria — Reference Templates
+## Acceptance Criteria — шаблоны-референсы
 
 ### Base (happy path)
 ```
@@ -294,75 +294,75 @@ And:   [primary CTA button] is available
 
 ---
 
-## Definition of Done *(copy into sprint tracker)*
+## Definition of Done *(скопируй в трекер спринта)*
 
 ```
-Feature is done when:
-- [ ] All Acceptance Criteria met
-- [ ] Unit tests written and passing
-- [ ] Code review completed
-- [ ] QA testing passed
-- [ ] Design QA approved
-- [ ] Feature flag configured (if applicable)
-- [ ] Documentation updated (if required)
-- [ ] PM accepted feature on staging
+Фича готова, когда:
+- [ ] Все Acceptance Criteria выполнены
+- [ ] Юнит-тесты написаны и проходят
+- [ ] Code review завершён
+- [ ] QA-тестирование пройдено
+- [ ] Design QA утвердил
+- [ ] Feature flag сконфигурирован (если применимо)
+- [ ] Документация обновлена (если требуется)
+- [ ] PM принял фичу на staging
 ```
 
 ---
 
-## Roadmap Formats
+## Форматы Roadmap
 
 ### Now / Next / Later
 
-| Now (this quarter) | Next (next quarter) | Later (future) |
-|--------------------|---------------------|----------------|
-| [Feature 1] | [Feature 3] | [Feature 5] |
-| [Feature 2] | [Feature 4] | [Feature 6] |
+| Now (этот квартал) | Next (следующий квартал) | Later (в будущем) |
+|---------------------|---------------------------|--------------------|
+| [Фича 1] | [Фича 3] | [Фича 5] |
+| [Фича 2] | [Фича 4] | [Фича 6] |
 
-### Thematic Roadmap (by area × quarter)
+### Тематический Roadmap (по области × квартал)
 
-| Theme | Q1 | Q2 | Q3 | Q4 |
-|-------|----|----|----|----|
+| Тема | Q1 | Q2 | Q3 | Q4 |
+|------|----|----|----|----|
 | Onboarding | | | | |
-| Monetisation | | | | |
-| Performance | | | | |
+| Монетизация | | | | |
+| Производительность | | | | |
 | Retention | | | | |
 
-### Roadmap Audience Calibration
+### Калибровка roadmap под аудиторию
 
-Adapt the same roadmap data for different audiences — same content, different framing:
+Подстраивай одни и те же данные roadmap под разные аудитории — одинаковое содержимое, разная подача:
 
-| Audience | What they care about | Adjust your roadmap to show |
-|----------|---------------------|----------------------------|
-| **Executive / Board** | Business outcomes, ROI, strategic bets | Goals and expected business impact per item; resource requirements |
-| **Engineering** | Technical dependencies, sequencing, uncertainty | Technical risks, dependency chains, items that unblock others |
-| **Sales / CS** | Customer timelines, competitive positioning | Customer-facing features with release timing; "coming soon" talking points |
-| **Design** | UX vision, research needs, design scope | UX-heavy initiatives; which items need discovery before design starts |
+| Аудитория | Что их волнует | Как настроить roadmap |
+|-----------|-----------------|------------------------|
+| **Executive / Board** | Бизнес-результаты, ROI, стратегические ставки | Цели и ожидаемое бизнес-влияние по каждому пункту; требования по ресурсам |
+| **Engineering** | Технические зависимости, последовательность, неопределённость | Технические риски, цепочки зависимостей, пункты, разблокирующие другие |
+| **Sales / CS** | Сроки для клиентов, конкурентное позиционирование | Клиентские фичи с таймингом релизов; «coming soon»-реплики |
+| **Design** | UX-видение, потребности в исследованиях, объём дизайна | UX-ёмкие инициативы; пункты, которым нужен discovery до старта дизайна |
 
-### Confidence Levels per Roadmap Item
+### Уровни уверенности по пунктам roadmap
 
-Add a confidence indicator to every item — especially on Next and Later horizons:
+Добавляй индикатор уверенности к каждому пункту — особенно на горизонтах Next и Later:
 
-| Confidence | Meaning | How to show it |
-|---|---|---|
-| 🟢 High | Scoped, funded, team allocated | Specific quarter, named initiative |
-| 🟡 Medium | Direction set, details TBD | Quarter range, "subject to discovery" note |
-| 🔴 Low | Directional bet, not yet validated | "Later" horizon only, framed as problem not solution |
+| Уверенность | Значение | Как показывать |
+|-------------|-----------|----------------|
+| 🟢 Высокая | Оскоуплено, профинансировано, команда выделена | Конкретный квартал, названная инициатива |
+| 🟡 Средняя | Направление задано, детали TBD | Диапазон кварталов, пометка «subject to discovery» |
+| 🔴 Низкая | Направленческая ставка, ещё не валидирована | Только горизонт «Later», формулировка как проблема, не решение |
 
-**Rule:** Never present a 🔴 item to Sales as a commitment. Present it as "a problem we're exploring."
+**Правило:** Никогда не презентуй 🔴-пункт Sales как обязательство. Презентуй как «проблема, которую мы исследуем».
 
-### Rules for a Good Roadmap
-- Show **problems and goals**, not just feature names
-- Distant horizons = more uncertain → use vaguer labels or ranges
-- Update at least once per quarter
-- Always explain the **priority rationale**, not just the list
+### Правила хорошего Roadmap
+- Показывай **проблемы и цели**, не только названия фич
+- Дальние горизонты = больше неопределённости → используй более расплывчатые ярлыки или диапазоны
+- Обновляй минимум раз в квартал
+- Всегда объясняй **обоснование приоритетов**, не только список
 
 ---
 
-## Output — `_workspace/03_prd.md`
+## Вывод — `_workspace/03_prd.md`
 
-Use the Full PRD template above (all 13 sections). Requirements for handoff to Stage 4:
-- All Must-have FRs are defined with IDs
-- North Star Metric has a baseline and target
-- Section 11 (Open Questions) is either empty or every item has an owner and due date
-- Change History shows at least version 1.0
+Используй шаблон полного PRD выше (все 13 секций). Требования к передаче в Стадию 4:
+- Все Must-have FR определены с ID
+- У North Star Metric есть baseline и target
+- Секция 11 (Open Questions) либо пуста, либо у каждого пункта есть владелец и дедлайн
+- В Change History присутствует минимум версия 1.0

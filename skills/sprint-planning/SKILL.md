@@ -1,210 +1,210 @@
 ---
 name: Sprint Planning & Review
-description: This skill should be used when the user asks to "plan a sprint", "create sprint goals", "estimate sprint capacity", "distribute tasks for the sprint", "do a PM review before development starts", "create a retrospective template", "write a postmortem", "prepare for sprint kickoff", "review all requirements before development", or needs to finalize work for a development sprint and set up review processes. Activates for Stage 5 of the PM pipeline.
+description: Этот скилл активируется, когда пользователь просит «спланировать спринт», «создать цели спринта», «оценить capacity спринта», «распределить задачи на спринт», «провести PM-ревью перед началом разработки», «создать шаблон retrospective», «написать post-mortem», «подготовиться к sprint kickoff», «проверить все требования перед разработкой» или когда нужно финализировать работу на спринт и настроить процесс ревью. Активируется для Стадии 5 PM-пайплайна.
 version: 1.0.0
 ---
 
-# Sprint Planning & Review
+# Sprint Planning & Review (Планирование спринта и ревью)
 
-Stage 5 of the PM pipeline. The final gate before development begins and the framework for measuring outcomes after launch.
+Стадия 5 PM-пайплайна. Финальные ворота перед стартом разработки и фреймворк для измерения результата после запуска.
 
 ---
 
-## Sprint Planning Structure
+## Структура планирования спринта
 
-### 1. Sprint Goal Statement
+### 1. Формулировка цели спринта (Sprint Goal)
 
-A single sentence that captures what the team will accomplish and why it matters:
-> "By the end of this sprint, we will [deliverable] so that [user/business value]."
+Одно предложение, отражающее что команда сделает и почему это важно:
+> «К концу этого спринта мы сделаем [результат], чтобы [ценность для пользователя/бизнеса]».
 
-A good sprint goal:
-- Is achievable in one sprint (1-2 weeks)
-- Has a clear definition of "done"
-- Connects to a user or business outcome
-- Can be communicated to stakeholders in one sentence
+Хорошая цель спринта:
+- Достижима за один спринт (1-2 недели)
+- Имеет чёткое определение «готово»
+- Связана с пользовательским или бизнес-результатом
+- Объясняется стейкхолдерам одним предложением
 
-### 2. Capacity Planning
+### 2. Capacity Planning (Планирование ёмкости команды)
 
-| Team Member | Role | Available Days | Capacity (SP) |
-|-------------|------|----------------|---------------|
-| [Name] | Frontend | 8/10 (2 days PTO) | 16 SP |
-| [Name] | Backend | 10/10 | 20 SP |
-| [Name] | Design | 7/10 | 14 SP |
-| **Total** | | | **50 SP** |
+| Член команды | Роль | Доступные дни | Capacity (SP) |
+|--------------|------|---------------|---------------|
+| [Имя] | Frontend | 8/10 (2 дня отпуска) | 16 SP |
+| [Имя] | Backend | 10/10 | 20 SP |
+| [Имя] | Design | 7/10 | 14 SP |
+| **Итого** | | | **50 SP** |
 
-Rule of thumb: 70-80% of theoretical capacity is realistic (meetings, reviews, bugs).
+Правило: реалистично 70–80% от теоретической ёмкости (встречи, ревью, баги).
 
-### 3. Story Point Estimation
+### 3. Оценка в Story Points
 
-**Fibonacci Scale:**
+**Шкала Фибоначчи:**
 
-| SP | Effort level | Rule |
-|----|-------------|------|
-| 1 | Few hours — trivial, fully understood | |
-| 3 | 1–2 days — small, well-scoped | |
-| 5 | 3–5 days — medium complexity, some unknowns | |
-| 8 | ~1 week — complex, significant unknowns | |
-| 13 | 1–2 weeks — large; consider splitting | |
-| **21+** | **Must decompose before sprint planning** | Hard rule — no exceptions |
+| SP | Уровень усилий | Правило |
+|----|----------------|---------|
+| 1 | Несколько часов — тривиально, полностью понятно | |
+| 3 | 1–2 дня — маленькая, хорошо определённая | |
+| 5 | 3–5 дней — средняя сложность, есть неизвестные | |
+| 8 | ~1 неделя — сложная, значимые неизвестные | |
+| 13 | 1–2 недели — большая; подумай о разбиении | |
+| **21+** | **Обязательно декомпозировать до планирования спринта** | Жёсткое правило — без исключений |
 
-**3D Estimation Model** *(prevents underestimation)*
+**Модель 3D-оценки** *(предотвращает недооценку)*
 
-Rate each story across three dimensions (1–5):
-- **Technical Complexity** — How difficult is the implementation?
-- **Domain Complexity** — How well does the team understand this product area?
-- **Uncertainty** — How many unknowns remain unresolved?
+Оцени каждую историю по трём измерениям (1–5):
+- **Техническая сложность** — Насколько сложна реализация?
+- **Доменная сложность** — Насколько хорошо команда понимает эту предметную область?
+- **Неопределённость** — Сколько неизвестных остаётся нерешёнными?
 
-> **Final SP = max(Technical, Domain, Uncertainty)** — not the average.
-> Using the maximum accounts for the worst-case risk dimension and prevents optimism bias.
+> **Итоговая SP = max(Техническая, Доменная, Неопределённость)** — не среднее.
+> Использование максимума учитывает наихудшее измерение риска и предотвращает ошибку оптимизма.
 
-**Decomposition rules** — split any story that is:
-- >13 SP (hard limit)
-- Decomposable by: workflow stage / user type / CRUD operation / happy path vs. error path
+**Правила декомпозиции** — раздели любую историю, которая:
+- >13 SP (жёсткий лимит)
+- Декомпозируема по: этапу workflow / типу пользователя / CRUD-операции / happy path vs. error path
 
-**Anti-bias practices:**
-- Reveal estimates simultaneously (planning poker) — prevents anchoring on the first number heard
-- Estimate the worst-case scenario, not the expected case
-- If team estimates diverge by ≥2 Fibonacci levels → discuss the gap before committing
+**Практики против когнитивных искажений:**
+- Раскрывайте оценки одновременно (planning poker) — предотвращает якорение на первой услышанной цифре
+- Оценивайте наихудший сценарий, не ожидаемый
+- Если оценки команды расходятся на ≥2 уровня Фибоначчи → обсудите расхождение до коммита
 
-### 4. Backlog Refinement Check
+### 4. Проверка Backlog Refinement
 
-Before sprint planning, verify all stories meet the INVEST criteria:
-- **I**ndependent — can be developed separately
-- **N**egotiable — scope can be adjusted
-- **V**aluable — delivers value to user or business
-- **E**stimable — team can size it
-- **S**mall — fits in one sprint
-- **T**estable — has clear acceptance criteria
+Перед планированием спринта убедись, что все истории соответствуют критериям INVEST:
+- **I**ndependent — могут разрабатываться независимо
+- **N**egotiable — скоуп можно скорректировать
+- **V**aluable — несут ценность пользователю или бизнесу
+- **E**stimable — команда может их оценить
+- **S**mall — помещаются в один спринт
+- **T**estable — имеют чёткие acceptance criteria
 
 ### 5. Sprint Backlog
 
-| Priority | Story | Est. (SP) | Assignee | Status |
-|----------|-------|-----------|----------|--------|
-| 1 | [Story 1.1] | 3 | [Dev] | To Do |
-| 2 | [Story 1.2] | 5 | [Dev] | To Do |
+| Приоритет | История | Оценка (SP) | Исполнитель | Статус |
+|-----------|---------|-------------|-------------|--------|
+| 1 | [История 1.1] | 3 | [Dev] | To Do |
+| 2 | [История 1.2] | 5 | [Dev] | To Do |
 | ... | | | | |
-| **Total** | | **XX SP** | | |
+| **Итого** | | **XX SP** | | |
 
 ---
 
-## PM Review Checklist
+## Чеклист PM Review
 
-Final consistency and feasibility check before handing off to engineering:
+Финальная проверка согласованности и осуществимости перед передачей в инженерию:
 
-**Requirements Completeness:**
-- [ ] All user stories have acceptance criteria
-- [ ] All edge cases and error states are documented
-- [ ] Design briefs delivered to design team
-- [ ] Technical questions answered or flagged
-- [ ] Dependencies identified and owners assigned
+**Полнота требований:**
+- [ ] У всех User Stories есть acceptance criteria
+- [ ] Все крайние случаи и состояния ошибок задокументированы
+- [ ] Дизайн-брифы переданы команде дизайна
+- [ ] Технические вопросы отвечены или зафлажены
+- [ ] Зависимости определены, владельцы назначены
 
-**Consistency Check:**
-- [ ] Stories align with PRD goals (no scope creep)
-- [ ] Success metrics are measurable and have a baseline
-- [ ] "Won't Have" items are not sneaking back in
-- [ ] North Star Metric is still valid
+**Проверка согласованности:**
+- [ ] Истории соответствуют целям PRD (без расползания скоупа)
+- [ ] Метрики успеха измеримы и имеют baseline
+- [ ] Пункты «Won't Have» не просачиваются обратно
+- [ ] North Star Metric всё ещё валидна
 
-**Feasibility Check:**
-- [ ] Engineering has reviewed all stories at high level
-- [ ] Capacity is sufficient for planned stories
-- [ ] No single story is > 20% of total sprint capacity
-- [ ] Risk items have mitigation plans
+**Проверка осуществимости:**
+- [ ] Инженерия просмотрела все истории на высоком уровне
+- [ ] Capacity достаточно для запланированных историй
+- [ ] Ни одна история не занимает > 20% от общей ёмкости спринта
+- [ ] Для рисковых пунктов есть mitigation-планы
 
-**Stakeholder Alignment:**
-- [ ] Key stakeholders notified of sprint scope
-- [ ] Launch date confirmed
-- [ ] Marketing / support aware (if customer-facing)
+**Согласование со стейкхолдерами:**
+- [ ] Ключевые стейкхолдеры оповещены о скоупе спринта
+- [ ] Дата запуска подтверждена
+- [ ] Marketing / support проинформированы (если фича клиентская)
 
 ---
 
-## Retrospective Template
+## Шаблон Retrospective
 
-Use after sprint completion. Start with data, then move to qualitative discussion.
+Используй после завершения спринта. Начни с данных, затем переходи к качественному обсуждению.
 
-### Step 1 — Sprint Health Metrics (fill before the retro meeting)
+### Шаг 1 — Метрики здоровья спринта (заполни до встречи)
 
-| Metric | Formula | This Sprint | Flag |
-|---|---|---|---|
-| **Completion Rate** | Closed SP ÷ Planned SP × 100% | % | < 80% ⚠️ |
-| **Carry-over Rate** | Stories moved to next sprint ÷ Total stories × 100% | % | > 20% ⚠️ |
-| **Unplanned Work %** | Unplanned tasks SP ÷ Total SP × 100% | % | > 15% ⚠️ |
-| **Velocity vs. Average** | This sprint SP vs. rolling 3-sprint average | | ±20% ⚠️ |
+| Метрика | Формула | Этот спринт | Флаг |
+|---------|---------|-------------|------|
+| **Completion Rate** | Закрытые SP ÷ Плановые SP × 100% | % | < 80% ⚠️ |
+| **Carry-over Rate** | Истории, перенесённые на следующий спринт ÷ Всего историй × 100% | % | > 20% ⚠️ |
+| **Unplanned Work %** | SP незапланированных задач ÷ Всего SP × 100% | % | > 15% ⚠️ |
+| **Velocity vs. Average** | SP этого спринта vs скользящее среднее за 3 спринта | | ±20% ⚠️ |
 
-Flags (⚠️) = discuss root cause in the retro. Don't skip flags even if the sprint "felt fine."
+Флаги (⚠️) = обсудите первопричину в ретро. Не пропускайте флаги, даже если спринт «ощущался нормальным».
 
-### Step 2 — Qualitative Retro
+### Шаг 2 — Качественное ретро
 
 ```markdown
-## Sprint [N] Retrospective — [Date]
+## Retrospective Спринта [N] — [Дата]
 
-### Sprint Health
+### Здоровье спринта
 - Completion Rate: [%] | Carry-over: [%] | Unplanned: [%]
-- Flags: [list any triggered flags and one-line root cause]
+- Флаги: [перечисли сработавшие флаги и однострочную первопричину]
 
-### What went well? (Keep doing)
+### Что прошло хорошо? (Keep doing)
 -
 
-### What didn't go well? (Stop doing)
+### Что прошло плохо? (Stop doing)
 -
 
-### What should we try? (Start doing)
+### Что попробовать? (Start doing)
 -
 
 ### Action Items
-| Action | Owner | Due |
-|--------|-------|-----|
+| Действие | Владелец | Дедлайн |
+|----------|----------|---------|
 | | | |
 ```
 
-### Step 3 — Experiment for Next Sprint
+### Шаг 3 — Эксперимент на следующий спринт
 
-Based on the retro, define one experiment to run in the next sprint:
+На основе ретро определи один эксперимент для следующего спринта:
 
 ```
-Experiment: [name]
-Hypothesis: If we [change], then [metric] will improve because [reason]
-Primary metric: [what we'll measure]
-We'll know it worked if: [specific threshold]
+Эксперимент: [название]
+Гипотеза: Если мы [изменение], то [метрика] улучшится, потому что [причина]
+Основная метрика: [что будем измерять]
+Мы поймём, что сработало, если: [конкретный порог]
 ```
 
 ---
 
-## Postmortem / Launch Review Template
+## Шаблон Postmortem / Launch Review
 
-Use 2-4 weeks after feature launch:
+Используй через 2-4 недели после запуска фичи:
 
 ```markdown
-## Postmortem: [Feature Name] — [Date]
+## Postmortem: [Название фичи] — [Дата]
 
-### Launch Summary
-- Launch date:
-- Rollout: [% of users / feature flag / GA]
-- Team: [names]
+### Краткая сводка по запуску
+- Дата запуска:
+- Rollout: [% пользователей / feature flag / GA]
+- Команда: [имена]
 
-### Did We Hit Our Goals?
-| Metric | Target | Actual | Status |
-|--------|--------|--------|--------|
+### Достигли ли мы целей?
+| Метрика | Цель | Факт | Статус |
+|---------|------|------|--------|
 | [North Star] | | | ✅/❌ |
-| [Supporting metric] | | | ✅/❌ |
+| [Поддерживающая метрика] | | | ✅/❌ |
 
-### What Worked
+### Что сработало
 -
 
-### What Didn't Work
+### Что не сработало
 -
 
-### Root Cause Analysis (for misses)
+### Анализ первопричин (для непопаданий)
 -
 
-### Key Learnings
+### Ключевые уроки
 -
 
-### Recommended Next Steps
+### Рекомендуемые следующие шаги
 -
 ```
 
 ---
 
-## Output Format for `_workspace/05_sprint.md`
+## Формат выхода для `_workspace/05_sprint.md`
 
-Use all sections above: sprint goal, capacity plan, backlog table, PM review checklist (completed), and both templates (retrospective + postmortem) pre-filled with the feature context from previous stages.
+Используй все секции выше: цель спринта, план capacity, таблица backlog, заполненный чеклист PM Review и оба шаблона (retrospective + postmortem), предзаполненные контекстом фичи из предыдущих стадий.
