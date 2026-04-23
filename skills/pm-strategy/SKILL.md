@@ -1,444 +1,440 @@
 ---
 name: PM Strategy & Prioritization
-description: This skill should be used when the user asks to "prioritize features", "create a product strategy", "score with RICE", "apply MoSCoW", "align with OKRs", "make a roadmap", "decide what to build next", "balance quick wins vs strategic bets", "get stakeholder alignment", "define product vision", or needs to figure out whether and when to build a feature. Activates for Stage 2 of the PM pipeline.
+description: Этот скилл активируется, когда пользователь просит «приоритизировать фичи», «создать продуктовую стратегию», «посчитать RICE», «применить MoSCoW», «выровняться по OKR», «сделать roadmap», «решить, что строить следующим», «сбалансировать quick wins vs стратегические ставки», «получить alignment со стейкхолдерами», «определить продуктовое видение» — или когда нужно понять, стоит ли и когда собирать фичу. Активируется для Стадии 2 PM-пайплайна.
 version: 1.0.0
 ---
 
-# Strategy & Prioritization
+# Strategy & Prioritization (Стратегия и приоритизация)
 
-Stage 2 of the PM pipeline. Takes problem definition from Stage 1 and determines if/when/how it fits into the product strategy.
+Стадия 2 PM-пайплайна. Берёт определение проблемы со Стадии 1 и решает, встраивается ли она в продуктовую стратегию, когда и как.
 
-## Core Questions This Stage Answers
+## Ключевые вопросы, на которые отвечает эта стадия
 
-1. Does this problem align with our long-term vision and OKRs?
-2. Is this the right time to solve it?
-3. How does it compare to other things we could build?
-4. Who needs to approve this before we go deeper?
-
----
-
-## Framework 1: OKR Alignment
-
-Map the problem/solution to existing Objectives and Key Results:
-
-| OKR | How this feature contributes | Strength of contribution |
-|-----|------------------------------|--------------------------|
-| Objective: [X] | KR: [Y] — this feature moves it by [Z%] | High / Medium / Low |
-
-If no OKR maps to this problem — either update OKRs or reconsider priority.
-
-### OKR Anti-Patterns (avoid these)
-
-| Anti-pattern | What it looks like | Why it's a problem |
-|---|---|---|
-| **Tasks as KRs** | "Launch feature X by Q3" | A task, not a measurable result — you can complete it and still miss the goal |
-| **Vanity metrics** | "Reach 1M pageviews" | Looks impressive, doesn't link to business value or user outcome |
-| **Binary KRs** | "Complete the migration: Yes/No" | No gradient — you can't see progress until it's done or not |
-| **Missing baseline** | "Increase retention" (no starting number) | Without a baseline, you can't measure whether the KR moved at all |
-
-**Target attainment: 0.7 is the sweet spot.** Consistently hitting 1.0 means OKRs were set too conservatively. Consistently hitting 0.3 means they're disconnected from reality. 0.7 signals ambitious but grounded goal-setting.
+1. Соответствует ли эта проблема нашему долгосрочному видению и OKR?
+2. Правильное ли сейчас время её решать?
+3. Как она сравнивается с другим, что мы могли бы строить?
+4. Кому нужно это утвердить, прежде чем мы углубимся?
 
 ---
 
-## Framework 2: RICE Scoring
+## Фреймворк 1: OKR Alignment
 
-Score each candidate initiative:
+Свяжи проблему/решение с существующими Objectives и Key Results:
+
+| OKR | Как фича в это вносит вклад | Сила вклада |
+|-----|-----------------------------|-------------|
+| Objective: [X] | KR: [Y] — фича сдвигает это на [Z%] | Высокая / Средняя / Низкая |
+
+Если ни одна OKR не ложится на эту проблему — либо обнови OKR, либо пересмотри приоритет.
+
+### Антипаттерны OKR (избегать)
+
+| Антипаттерн | Как выглядит | Почему это проблема |
+|-------------|--------------|---------------------|
+| **Задачи как KR** | «Запустить фичу X к Q3» | Это задача, а не измеримый результат — можно завершить и всё равно не достичь цели |
+| **Vanity-метрики** | «Достичь 1M просмотров страницы» | Впечатляет, но не связано с бизнес-ценностью или результатом пользователя |
+| **Бинарные KR** | «Завершить миграцию: Да/Нет» | Нет градиента — не видно прогресса, пока не готово или не провалилось |
+| **Нет baseline** | «Увеличить retention» (без стартового числа) | Без baseline нельзя измерить, сдвинулся ли KR вообще |
+
+**Целевой attainment: 0.7 — золотая середина.** Постоянное попадание в 1.0 значит, что OKR ставились слишком консервативно. Постоянное 0.3 — что они оторваны от реальности. 0.7 — признак амбициозного, но приземлённого целеполагания.
+
+---
+
+## Фреймворк 2: Скоринг RICE
+
+Оцени каждую кандидатную инициативу:
 
 **RICE = (Reach × Impact × Confidence) / Effort**
 
-| Factor | Definition | Scale |
-|--------|-----------|-------|
-| **Reach** | How many users affected per quarter | # of users |
-| **Impact** | How much it moves the needle per user | 3=massive, 2=high, 1=medium, 0.5=low, 0.25=minimal |
-| **Confidence** | How sure are we about Reach and Impact | 100%=high, 80%=medium, 50%=low |
-| **Effort** | Person-months to build | # person-months |
+| Фактор | Определение | Шкала |
+|--------|-------------|-------|
+| **Reach** | Сколько пользователей затронет за квартал | # пользователей |
+| **Impact** | Насколько двигает показатель на пользователя | 3=огромный, 2=высокий, 1=средний, 0.5=низкий, 0.25=минимальный |
+| **Confidence** | Насколько мы уверены в Reach и Impact | 100%=высокая, 80%=средняя, 50%=низкая |
+| **Effort** | Person-months на разработку | # person-months |
 
-Calculate RICE score for each initiative, then apply the Strategic Alignment layer.
+Посчитай RICE score для каждой инициативы, затем примени слой Strategic Alignment.
 
-### Strategic Alignment Layer
+### Слой Strategic Alignment
 
-After calculating RICE, score each initiative on strategic type:
+После расчёта RICE оцени каждую инициативу по стратегическому типу:
 
-| Alignment Type | Description | Multiplier |
-|---|---|---|
-| **Market Expansion** | Opens a new segment or geography | 4 |
-| **Core Business** | Strengthens the main product value prop | 3 |
-| **Competitive Defense** | Closes a critical gap vs. competitors | 2 |
-| **Innovation** | Exploratory / future-positioning bet | 1 |
+| Тип выравнивания | Описание | Множитель |
+|------------------|----------|-----------|
+| **Market Expansion** | Открывает новый сегмент или географию | 4 |
+| **Core Business** | Усиливает основное ценностное предложение | 3 |
+| **Competitive Defense** | Закрывает критический разрыв с конкурентами | 2 |
+| **Innovation** | Исследовательская / позиционирующая ставка на будущее | 1 |
 
 > `Combined Score = RICE + (Alignment × 10)`
 
-Rank by Combined Score, then place into the strategic quadrant:
+Отсортируй по Combined Score, затем помести в стратегический квадрант:
 
-| | High RICE | Low RICE |
-|---|---|---|
-| **High Alignment** | **Now** — build this quarter | **Next** — invest to improve feasibility |
-| **Low Alignment** | **Later** — useful but not strategic | **Drop** — deprioritise or kill |
-
----
-
-## Framework 3: MoSCoW Prioritization
-
-Classify all features/tasks:
-
-- **Must Have** — critical for launch, without this the product fails its purpose
-- **Should Have** — important but not critical, can ship v1 without
-- **Could Have** — nice to have, include if time/resources allow
-- **Won't Have (this time)** — explicitly out of scope for this cycle
+| | Высокий RICE | Низкий RICE |
+|---|--------------|-------------|
+| **Высокое выравнивание** | **Now** — строить в этом квартале | **Next** — инвестировать, чтобы улучшить feasibility |
+| **Низкое выравнивание** | **Later** — полезно, но не стратегично | **Drop** — деприоритизировать или убить |
 
 ---
 
-## Framework 4: Portfolio Balance
+## Фреймворк 3: Приоритизация MoSCoW
 
-Balance the initiative portfolio across:
+Классифицируй все фичи/задачи:
 
-| Type | Description | Target % |
-|------|-------------|----------|
-| **Quick Wins** | High impact, low effort — ship fast | 20-30% |
-| **Strategic Bets** | High impact, high effort — build the future | 40-50% |
-| **Maintenance** | Low impact, low effort — keep the lights on | 10-20% |
-| **Debt** | Low impact, high effort — avoid or defer | <10% |
+- **Must Have** — критично для запуска; без этого продукт не выполняет свою цель
+- **Should Have** — важно, но не критично; v1 можно отшипить без этого
+- **Could Have** — хорошо бы иметь; включать, если позволяет время/ресурсы
+- **Won't Have (this time)** — явно out of scope для этого цикла
 
 ---
 
-## Framework 5: Success Metrics Frameworks
+## Фреймворк 4: Portfolio Balance
 
-### Which Framework to Use?
+Балансируй портфель инициатив:
 
-| Situation | Recommended Framework |
-|-----------|----------------------|
-| Early-stage growth, acquisition focus | AARRR (Pirate Metrics) |
-| UX redesign or onboarding improvement | HEART (Google) |
-| North Star definition / executive reporting | NSM + Input Metrics |
-| Broad product health review | AARRR + HEART combined |
-
----
-
-### AARRR Funnel
-
-| Stage | Core Question | Example Metrics |
-|-------|--------------|----------------|
-| **Acquisition** | How do users find us? | Signups, CAC, channel attribution |
-| **Activation** | Do users reach their first "aha moment"? | Activation rate, time-to-value |
-| **Retention** | Do users come back? | D1/D7/D30 retention, WAU/MAU ratio |
-| **Revenue** | Do users pay? | MRR, ARPU, conversion to paid, LTV |
-| **Referral** | Do users bring others? | NPS, K-factor, referral rate |
+| Тип | Описание | Целевой % |
+|-----|----------|-----------|
+| **Quick Wins** | Высокий impact, низкий effort — шипи быстро | 20-30% |
+| **Strategic Bets** | Высокий impact, высокий effort — строй будущее | 40-50% |
+| **Maintenance** | Низкий impact, низкий effort — держим свет | 10-20% |
+| **Debt** | Низкий impact, высокий effort — избегать или откладывать | <10% |
 
 ---
 
-### HEART Framework (Google) — for UX and onboarding features
+## Фреймворк 5: Фреймворки метрик успеха
 
-| Dimension | Measures | Example Metric |
-|-----------|----------|---------------|
-| **Happiness** | User satisfaction | CSAT, NPS, in-app rating |
-| **Engagement** | Depth of usage | Sessions/week, feature adoption rate |
-| **Adoption** | New users starting to use a feature | % of active users triggering the feature |
-| **Retention** | Users continuing to use the feature | Feature retention at D30 |
-| **Task Success** | Goal completion | Task completion %, error rate |
+### Какой фреймворк использовать?
 
-Use **Goals → Signals → Metrics (GSM)**: define what success looks like → what user behaviour signals it → what metric captures that signal.
-
----
-
-### Retention Curve Diagnostic Patterns
-
-| Pattern | Shape | Diagnosis | Action |
-|---------|-------|-----------|--------|
-| **Onboarding problem** | Sharp D1–D7 drop → very low plateau | Users don't reach activation | Fix onboarding before growing acquisition |
-| **Healthy core audience** | Moderate drop → stable plateau ≥15% | Core segment is retained | Focus on growing top-of-funnel |
-| **Engagement decay** | Gradual slope, never stabilises | Value proposition unclear | Improve feature discovery and habit loops |
-| **Champion pattern** | Steep drop + high plateau (≥30%) | Power users love it; casual users churn immediately | Build segmented onboarding paths |
+| Ситуация | Рекомендуемый фреймворк |
+|----------|-------------------------|
+| Ранняя стадия роста, фокус на acquisition | AARRR (Pirate Metrics) |
+| Редизайн UX или улучшение onboarding | HEART (Google) |
+| Определение North Star / отчёты для руководства | NSM + Input Metrics |
+| Широкий обзор здоровья продукта | AARRR + HEART вместе |
 
 ---
 
----
+### Воронка AARRR
 
-## Framework 6: Kano Model
-
-Use Kano when you need to classify features by their relationship to user satisfaction — not just by effort or revenue impact.
-
-### 5 Feature Categories
-
-| Category | Description | Satisfaction if present | Satisfaction if absent |
-|----------|-------------|------------------------|----------------------|
-| **Basic (Must-be)** | Expected by default — users don't notice them when present | Neutral | Very dissatisfied |
-| **Performance (Linear)** | More = better; satisfaction scales with quality | Increases linearly | Decreases linearly |
-| **Excitement (Delighter)** | Unexpected; creates delight when present | Very satisfied | Neutral (not expected) |
-| **Indifferent** | Users don't care either way | Neutral | Neutral |
-| **Reverse** | A feature some users hate | Dissatisfied (for that segment) | Neutral |
-
-### Key Kano Insights
-
-- **Basic features cannot create competitive advantage** — they only prevent dissatisfaction. Never sacrifice them for Excitement features.
-- **Excitement features decay over time** — today's delighter becomes tomorrow's Basic (e.g., free shipping, dark mode).
-- **Performance features are where you compete** — speed, reliability, depth of functionality.
-
-### When to Use Which Framework
-
-| Situation | Best Framework |
-|-----------|---------------|
-| Comparing many initiatives for ranking | RICE |
-| Deciding scope for a sprint or release | MoSCoW |
-| Understanding user satisfaction dynamics | Kano |
-| Aligning with company strategy | OKR Alignment + Strategic Alignment layer |
-| Balancing portfolio across types of work | Portfolio Balance |
+| Стадия | Ключевой вопрос | Примеры метрик |
+|--------|------------------|----------------|
+| **Acquisition** | Как пользователи нас находят? | Signups, CAC, атрибуция каналов |
+| **Activation** | Доходят ли пользователи до первого «aha moment»? | Activation rate, time-to-value |
+| **Retention** | Возвращаются ли пользователи? | D1/D7/D30 retention, WAU/MAU ratio |
+| **Revenue** | Платят ли пользователи? | MRR, ARPU, конверсия в платящие, LTV |
+| **Referral** | Приводят ли других? | NPS, K-фактор, referral rate |
 
 ---
 
-## Framework 7: Product-Market Fit Assessment
+### Фреймворк HEART (Google) — для UX и onboarding-фич
 
-*(Apply when PROJECT_TYPE is "Product (B2C/B2B SaaS)" or "Enterprise B2B". Skip for Outsource/Agency and Internal System projects.)*
+| Измерение | Что измеряет | Пример метрики |
+|-----------|--------------|----------------|
+| **Happiness** | Удовлетворённость пользователя | CSAT, NPS, in-app rating |
+| **Engagement** | Глубина использования | Сессии/неделю, adoption rate фичи |
+| **Adoption** | Новые пользователи, начавшие пользоваться фичей | % активных пользователей, триггернувших фичу |
+| **Retention** | Продолжают пользоваться фичей | Retention фичи на D30 |
+| **Task Success** | Достижение цели | % завершения задачи, error rate |
 
-### PMF Signal Check
-
-Before prioritizing features, assess where the product currently stands on the PMF spectrum. This determines whether you should invest in growth or keep iterating on core value.
-
-| Signal | How to measure | PMF threshold |
-|--------|---------------|---------------|
-| **Sean Ellis Test** | "How disappointed would you be if you could no longer use this product?" | ≥40% answer "Very disappointed" |
-| **Retention curve** | D30/D60/D90 retention by cohort | Flattens (doesn't trend to zero) |
-| **Organic growth** | % of new users from word-of-mouth / referral | ≥30% organic acquisition |
-| **Usage frequency** | DAU/MAU ratio | ≥25% for daily-use products |
-| **Revenue signal** | Willingness to pay, conversion rate, NRR | NRR >100%, or >5% free-to-paid conversion |
-
-### PMF Stage Assessment
-
-| Stage | Characteristics | Strategic focus |
-|-------|----------------|-----------------|
-| **Pre-PMF** | Retention drops to ~0%, no organic growth, users need convincing | **Do NOT scale.** Iterate on core value prop. Focus Stage 2 on learning speed, not feature volume. |
-| **Approaching PMF** | Some retention, early champions, mixed signals | **Double down on what's working.** Prioritize features that serve your best cohort, not the average user. |
-| **Post-PMF** | Stable retention, organic growth, demand exceeds supply | **Scale aggressively.** Invest in growth, infrastructure, and expanding to adjacent segments. |
-
-### PMF Decision Impact on Prioritization
-
-- **Pre-PMF:** RICE scoring is less useful (Reach data is unreliable). Instead, prioritize by **learning velocity** — which initiative teaches us the most about what users actually need?
-- **Approaching PMF:** Use RICE but weight **Confidence** heavily — only build things you have high confidence about from your best users.
-- **Post-PMF:** Standard RICE + Strategic Alignment applies fully.
+Используй **Goals → Signals → Metrics (GSM)**: определи, как выглядит успех → какое поведение пользователя его сигналит → какая метрика ловит этот сигнал.
 
 ---
 
-## Stakeholder Management Process
+### Паттерны retention-кривой для диагностики
 
-*(Full process applies when PROJECT_TYPE is "Enterprise B2B" or "Product (B2C/B2B SaaS)". For Outsource/Agency — use the RACI matrix only, replacing stakeholders with client-side roles. For Internal System — use a simplified version with key internal sponsors.)*
+| Паттерн | Форма | Диагноз | Действие |
+|---------|-------|---------|----------|
+| **Проблема onboarding** | Резкое падение D1–D7 → очень низкое плато | Пользователи не доходят до активации | Чини onboarding до роста acquisition |
+| **Здоровое ядро аудитории** | Умеренное падение → стабильное плато ≥15% | Ядро удерживается | Фокусируйся на росте верха воронки |
+| **Распад engagement** | Постепенный спуск, не стабилизируется | Ценностное предложение неясно | Улучшай обнаружение фич и habit loops |
+| **Паттерн Champion** | Резкое падение + высокое плато (≥30%) | Power-пользователи в восторге; casual — отваливаются сразу | Сегментированные onboarding-пути |
 
-### RACI Matrix
+---
 
-Define roles for every key decision area:
+## Фреймворк 6: Модель Kano
 
-| Decision / Deliverable | Responsible (does the work) | Accountable (final decision) | Consulted (input before decision) | Informed (notified after) |
+Используй Kano, когда нужно классифицировать фичи по их связи с удовлетворённостью пользователя — не просто по усилиям или выручке.
+
+### 5 категорий фич
+
+| Категория | Описание | Удовлетворённость, если есть | Удовлетворённость, если нет |
+|-----------|----------|------------------------------|-----------------------------|
+| **Basic (Must-be)** | Ожидаются по умолчанию — пользователь не замечает, когда они есть | Нейтрально | Очень неудовлетворён |
+| **Performance (Linear)** | Больше = лучше; удовлетворённость растёт с качеством | Растёт линейно | Падает линейно |
+| **Excitement (Delighter)** | Неожиданное; вызывает восторг | Очень удовлетворён | Нейтрально (не ожидалось) |
+| **Indifferent** | Пользователям всё равно | Нейтрально | Нейтрально |
+| **Reverse** | Фича, которую часть пользователей ненавидит | Не удовлетворён (для этого сегмента) | Нейтрально |
+
+### Ключевые инсайты Kano
+
+- **Basic-фичи не создают конкурентного преимущества** — они только предотвращают неудовлетворённость. Никогда не жертвуй ими ради Excitement-фич.
+- **Excitement-фичи со временем обесцениваются** — delighter сегодня становится Basic завтра (например, бесплатная доставка, dark mode).
+- **Performance-фичи — там, где ты конкурируешь** — скорость, надёжность, глубина функциональности.
+
+### Когда какой фреймворк использовать
+
+| Ситуация | Лучший фреймворк |
+|----------|-------------------|
+| Сравнить много инициатив для ранжирования | RICE |
+| Решить скоуп для спринта или релиза | MoSCoW |
+| Понять динамику удовлетворённости пользователей | Kano |
+| Выровняться со стратегией компании | OKR Alignment + Strategic Alignment |
+| Балансировать портфель по типам работ | Portfolio Balance |
+
+---
+
+## Фреймворк 7: Оценка Product-Market Fit
+
+*(Применяй, когда PROJECT_TYPE — «Product (B2C/B2B SaaS)» или «Enterprise B2B». Пропусти для Outsource/Agency и Internal System.)*
+
+### Проверка сигналов PMF
+
+Перед приоритизацией фич оцени, где продукт находится на спектре PMF. Это определяет, инвестировать ли в рост или продолжать итерировать по основной ценности.
+
+| Сигнал | Как измерять | Порог PMF |
+|--------|--------------|-----------|
+| **Sean Ellis Test** | «Насколько сильно ты бы расстроился, если бы больше не мог пользоваться этим продуктом?» | ≥40% ответов «Очень сильно» |
+| **Retention-кривая** | D30/D60/D90 retention по когортам | Выходит на плато (не стремится к нулю) |
+| **Органический рост** | % новых пользователей из word-of-mouth / рефералов | ≥30% органического acquisition |
+| **Частота использования** | DAU/MAU ratio | ≥25% для продуктов ежедневного пользования |
+| **Сигнал по выручке** | Готовность платить, конверсия, NRR | NRR >100% или >5% free-to-paid-конверсия |
+
+### Оценка стадии PMF
+
+| Стадия | Характеристики | Стратегический фокус |
+|--------|----------------|-----------------------|
+| **Pre-PMF** | Retention падает до ~0%, органического роста нет, пользователей приходится убеждать | **НЕ масштабируй.** Итерируй по основному value prop. Фокусируй Стадию 2 на скорости обучения, не на объёме фич. |
+| **Приближаемся к PMF** | Какой-то retention, ранние champions, смешанные сигналы | **Удвой ставку на то, что работает.** Приоритизируй фичи, обслуживающие твою лучшую когорту, не среднего пользователя. |
+| **Post-PMF** | Стабильный retention, органический рост, спрос превышает предложение | **Масштабируй агрессивно.** Инвестируй в рост, инфраструктуру, расширение в соседние сегменты. |
+
+### Влияние PMF-решения на приоритизацию
+
+- **Pre-PMF:** RICE-скоринг менее полезен (данные по Reach ненадёжны). Вместо него приоритизируй по **скорости обучения** — какая инициатива научит нас большему о том, что реально нужно пользователям?
+- **Приближаемся к PMF:** Используй RICE, но сильно взвешивай **Confidence** — строй только то, в чём у тебя высокая уверенность от лучших пользователей.
+- **Post-PMF:** Стандартный RICE + Strategic Alignment применяется полностью.
+
+---
+
+## Процесс управления стейкхолдерами
+
+*(Полный процесс применяется, когда PROJECT_TYPE — «Enterprise B2B» или «Product (B2C/B2B SaaS)». Для Outsource/Agency — используй только матрицу RACI, заменив стейкхолдеров ролями со стороны клиента. Для Internal System — упрощённая версия с ключевыми внутренними спонсорами.)*
+
+### Матрица RACI
+
+Определи роли для каждой ключевой области решения:
+
+| Решение / Результат | Responsible (делает работу) | Accountable (финальное решение) | Consulted (даёт вход до решения) | Informed (уведомляют после) |
 |---|---|---|---|---|
-| Problem definition | PM | PM | Users, CS | Engineering |
-| Strategy & prioritization | PM | Head of Product / CEO | Engineering Lead, Design Lead | Sales, CS |
-| PRD approval | PM | Head of Product | Engineering, Design, Legal | Sales, Marketing |
-| Technical architecture | Tech Lead | CTO / Engineering Manager | PM | Design |
-| Design decisions | Design Lead | Head of Design | PM, Engineering | CS |
-| Launch go/no-go | PM | Head of Product | Engineering, QA, CS, Marketing | All |
+| Определение проблемы | PM | PM | Пользователи, CS | Engineering |
+| Стратегия и приоритизация | PM | Head of Product / CEO | Engineering Lead, Design Lead | Sales, CS |
+| Утверждение PRD | PM | Head of Product | Engineering, Design, Legal | Sales, Marketing |
+| Техническая архитектура | Tech Lead | CTO / Engineering Manager | PM | Design |
+| Дизайн-решения | Design Lead | Head of Design | PM, Engineering | CS |
+| Go/no-go запуска | PM | Head of Product | Engineering, QA, CS, Marketing | Все |
 
-**Rule:** Every row must have exactly ONE person in the Accountable column. Two people accountable = no one accountable.
+**Правило:** В каждой строке должен быть РОВНО ОДИН человек в колонке Accountable. Два accountable = ни один не accountable.
 
-### Power/Interest Matrix
+### Матрица Power/Interest
 
-Map all stakeholders to determine engagement strategy:
+Картируй всех стейкхолдеров, чтобы определить стратегию вовлечения:
 
 | | **High Interest** | **Low Interest** |
 |---|---|---|
-| **High Power** | **Manage Closely** — Regular 1:1s, involve in key decisions, preview before announcements | **Keep Satisfied** — Periodic high-level updates, no surprises, escalate only blockers |
-| **Low Power** | **Keep Informed** — Regular updates, feedback channels, involve in testing/feedback | **Monitor** — Minimal effort, include in broad communications only |
+| **High Power** | **Manage Closely** — Регулярные 1:1, вовлекай в ключевые решения, preview до анонсов | **Keep Satisfied** — Периодические верхнеуровневые апдейты, без сюрпризов, эскалация только блокеров |
+| **Low Power** | **Keep Informed** — Регулярные апдейты, каналы обратной связи, вовлекай в тестирование/фидбек | **Monitor** — Минимум усилий, включай только в общие рассылки |
 
-### Stakeholder Communication Plan
+### План коммуникации со стейкхолдерами
 
-| Stakeholder | Quadrant | Update frequency | Format | Key concerns |
-|---|---|---|---|---|
-| [Name/Role] | Manage Closely | Weekly | 1:1 meeting | [What they care about] |
-| [Name/Role] | Keep Satisfied | Bi-weekly | Email summary | [What they care about] |
-| [Name/Role] | Keep Informed | Sprint review | Demo | [What they care about] |
+| Стейкхолдер | Квадрант | Частота апдейтов | Формат | Ключевые заботы |
+|-------------|----------|-------------------|--------|------------------|
+| [Имя/Роль] | Manage Closely | Еженедельно | 1:1 встреча | [Что их волнует] |
+| [Имя/Роль] | Keep Satisfied | Раз в 2 недели | Email-сводка | [Что их волнует] |
+| [Имя/Роль] | Keep Informed | Sprint review | Demo | [Что их волнует] |
 
-### Stakeholder Alignment Checklist
+### Чеклист выравнивания стейкхолдеров
 
-Before moving to PRD, confirm:
-- [ ] Engineering lead has reviewed feasibility at high level
-- [ ] Design lead is aware and has capacity
-- [ ] Business/legal/compliance concerns identified
-- [ ] Executive sponsor signed off on priority
-- [ ] Customer success / sales aware (if customer-facing)
-- [ ] RACI matrix defined for key decisions
-- [ ] Communication plan in place for high-power stakeholders
-
----
-
-## SaaS Financial Metrics Reference *(for B2B or revenue-impacting decisions)*
-
-Use when estimating the revenue impact of a prioritization choice or justifying a build decision to leadership.
-
-| Metric | Formula | What it tells you |
-|--------|---------|-------------------|
-| **MRR** | Sum of all monthly recurring revenue | Current revenue run-rate |
-| **ARR** | MRR × 12 | Annualised revenue baseline |
-| **Churn Rate** | Lost MRR ÷ Starting MRR × 100 | Revenue retention health |
-| **LTV** | ARPU ÷ Monthly Churn Rate | Expected lifetime value of a customer |
-| **CAC** | Total S&M spend ÷ New customers acquired | Cost to acquire one customer |
-| **LTV:CAC Ratio** | LTV ÷ CAC | Unit economics health (healthy = ≥3:1) |
-| **NRR** | (Starting MRR + Expansion − Contraction − Churn) ÷ Starting MRR | Revenue quality; >100% = growing without new customers |
-| **Rule of 40** | Revenue Growth % + Profit Margin % | Balanced growth vs. profitability (target ≥40) |
-| **Magic Number** | Net New ARR ÷ Prior Quarter S&M Spend | Sales efficiency (target ≥0.75) |
+До перехода к PRD подтверди:
+- [ ] Engineering lead проверил feasibility на высоком уровне
+- [ ] Design lead в курсе и имеет capacity
+- [ ] Выявлены бизнес/legal/compliance-вопросы
+- [ ] Executive sponsor утвердил приоритет
+- [ ] Customer success / sales в курсе (если фича клиентская)
+- [ ] Матрица RACI определена для ключевых решений
+- [ ] План коммуникации на месте для стейкхолдеров high-power
 
 ---
 
+## Справочник SaaS-финансовых метрик *(для B2B или решений с влиянием на выручку)*
+
+Используй при оценке выручкового влияния приоритизационного выбора или при обосновании решения «строить» перед руководством.
+
+| Метрика | Формула | О чём говорит |
+|---------|---------|----------------|
+| **MRR** | Сумма всей месячной повторяющейся выручки | Текущий run-rate выручки |
+| **ARR** | MRR × 12 | Годовой baseline выручки |
+| **Churn Rate** | Потерянная MRR ÷ Стартовая MRR × 100 | Здоровье удержания выручки |
+| **LTV** | ARPU ÷ Monthly Churn Rate | Ожидаемая lifetime-ценность клиента |
+| **CAC** | Общие S&M-затраты ÷ Новых клиентов | Стоимость привлечения одного клиента |
+| **LTV:CAC Ratio** | LTV ÷ CAC | Здоровье unit-экономики (здоровое = ≥3:1) |
+| **NRR** | (Стартовая MRR + Expansion − Contraction − Churn) ÷ Стартовая MRR | Качество выручки; >100% = рост без новых клиентов |
+| **Rule of 40** | % роста выручки + % маржи прибыли | Баланс роста vs прибыльности (цель ≥40) |
+| **Magic Number** | Net New ARR ÷ S&M-затраты прошлого квартала | Эффективность продаж (цель ≥0.75) |
+
 ---
 
-## Framework 8: Pricing & Monetization
+## Фреймворк 8: Pricing & Monetization
 
-*(Apply when the initiative has revenue implications — new product, new tier, pricing change, or monetization of a free feature.)*
+*(Применяй, когда у инициативы есть влияние на выручку — новый продукт, новый тир, изменение цены или монетизация бесплатной фичи.)*
 
-### Pricing Strategy Decision
+### Решение по стратегии ценообразования
 
-First, determine the pricing approach:
+Сначала определи подход к ценообразованию:
 
-| Strategy | When to use | How it works |
-|----------|-------------|--------------|
-| **Value-based** | Strong differentiation, measurable ROI for customer | Price based on the value delivered (e.g., "saves you $X/month") |
-| **Cost-based** | Commodity market, cost structure is the main lever | Price = Cost + Target Margin |
-| **Competitor-based** | Crowded market, features are comparable | Price relative to competitors (premium, parity, or undercut) |
+| Стратегия | Когда использовать | Как работает |
+|-----------|--------------------|--------------|
+| **Value-based** | Сильная дифференциация, измеримый ROI для клиента | Цена на основе созданной ценности (например, «экономит тебе $X/месяц») |
+| **Cost-based** | Commodity-рынок, структура издержек — главный рычаг | Цена = Издержки + Целевая маржа |
+| **Competitor-based** | Перегруженный рынок, фичи сопоставимы | Цена относительно конкурентов (premium, parity или подрез) |
 
 ### Van Westendorp Price Sensitivity Meter
 
-Survey 4 questions to find the acceptable price range:
+Опрос из 4 вопросов для нахождения приемлемого ценового диапазона:
 
-1. "At what price would this be **so cheap** you'd question its quality?" → Too Cheap
-2. "At what price would this be a **bargain** — a great buy for the money?" → Cheap / Good Value
-3. "At what price would this start to feel **expensive** but you'd still consider it?" → Expensive / High
-4. "At what price would this be **too expensive** to consider?" → Too Expensive
+1. «При какой цене это было бы **так дёшево**, что ты усомнился бы в качестве?» → Too Cheap
+2. «При какой цене это было бы **выгодной покупкой** — отличная сделка за деньги?» → Cheap / Good Value
+3. «При какой цене это начало бы казаться **дорогим**, но ты бы всё ещё рассматривал?» → Expensive / High
+4. «При какой цене это было бы **слишком дорого**, чтобы рассматривать?» → Too Expensive
 
-**Plot the 4 curves.** The intersections reveal:
-- **Point of Marginal Cheapness** (Too Cheap × Expensive) = floor
-- **Point of Marginal Expensiveness** (Too Expensive × Cheap) = ceiling
-- **Optimal Price Point** (Too Cheap × Too Expensive) = price with least resistance
-- **Indifference Price Point** (Cheap × Expensive) = perceived "normal" price
+**Построй 4 кривые.** Точки пересечения раскрывают:
+- **Point of Marginal Cheapness** (Too Cheap × Expensive) = нижняя граница
+- **Point of Marginal Expensiveness** (Too Expensive × Cheap) = верхняя граница
+- **Optimal Price Point** (Too Cheap × Too Expensive) = цена с наименьшим сопротивлением
+- **Indifference Price Point** (Cheap × Expensive) = воспринимаемая «нормальная» цена
 
-### Monetization Model Decision Tree
+### Дерево решений по модели монетизации
 
-| Question | If Yes → | If No → |
-|----------|----------|---------|
-| Does the product have a natural usage metric (API calls, seats, storage)? | Usage-based or hybrid pricing | Flat-rate subscription |
-| Is there a clear free-to-paid upgrade path? | Freemium model | Free trial (7-14 days) |
-| Do users need to experience value before paying? | Free trial or reverse trial | Paid-only with money-back guarantee |
-| Are there distinct user segments with different needs? | Tiered pricing (Good/Better/Best) | Single plan |
+| Вопрос | Если Да → | Если Нет → |
+|--------|-----------|------------|
+| Есть ли у продукта естественная метрика использования (API-вызовы, seats, storage)? | Usage-based или гибридный pricing | Flat-rate-подписка |
+| Есть ли чёткий путь free-to-paid upgrade? | Freemium-модель | Free trial (7-14 дней) |
+| Нужно ли пользователям испытать ценность до оплаты? | Free trial или reverse trial | Paid-only с гарантией возврата |
+| Есть ли явные сегменты с разными потребностями? | Tiered pricing (Good/Better/Best) | Single plan |
 
-### Packaging Strategy
+### Стратегия packaging
 
-| Element | Decision to make | Common patterns |
-|---------|-----------------|-----------------|
-| **Feature gating** | Which features are free vs. paid? | Core features free, power features paid |
-| **Usage limits** | What limits exist on free/lower tiers? | Storage, API calls, team members, projects |
-| **Tier structure** | How many tiers? What defines each? | 3 tiers: Starter (free/low), Pro (individual), Team/Enterprise |
-| **Add-ons** | What's sold separately from tiers? | Priority support, advanced analytics, SSO, custom integrations |
-| **Annual discount** | How much discount for annual commitment? | 15-20% standard, >25% signals weak monthly retention |
+| Элемент | Что решить | Типичные паттерны |
+|---------|-------------|---------------------|
+| **Feature gating** | Какие фичи бесплатны vs платны? | Core-фичи бесплатно, power-фичи платно |
+| **Usage limits** | Какие лимиты на free/нижних тирах? | Storage, API-вызовы, команда, проекты |
+| **Структура тиров** | Сколько тиров? Что их определяет? | 3 тира: Starter (free/low), Pro (индивидуальный), Team/Enterprise |
+| **Add-ons** | Что продаётся отдельно от тиров? | Priority support, advanced analytics, SSO, кастомные интеграции |
+| **Годовая скидка** | Какая скидка за годовое обязательство? | 15-20% стандарт, >25% сигналит слабое месячное удержание |
 
-### Pricing Anti-Patterns
+### Антипаттерны ценообразования
 
-| Anti-pattern | Why it's bad | Better approach |
-|---|---|---|
-| Too many tiers (>4) | Decision paralysis, support complexity | 3 tiers + Enterprise custom |
-| Feature-only gating | Users game the system | Combine feature + usage limits |
-| No free tier AND no trial | High friction, low conversion | At least a 14-day trial |
-| Pricing hidden on website | Signals "expensive" or "not confident" | Show pricing unless Enterprise-only sales motion |
-| Annual-only plans | Blocks users who want to try before committing | Offer monthly with annual discount |
-
----
-
-## AI Product Strategy (when building AI-powered features)
-
-Apply these principles when the initiative involves AI/ML — in addition to standard frameworks above.
-
-### Core Decisions to Make First
-
-**1. Define the Human-AI Boundary**
-What should the AI decide autonomously? What requires human confirmation? This is the primary product decision — not model selection.
-
-| AI handles | Human handles |
-|---|---|
-| [High-confidence, low-stakes actions] | [Low-confidence, high-stakes decisions] |
-
-**2. Design for Squishiness**
-Even at 99% accuracy, 1% of interactions will fail. Design the UX assuming AI will be wrong sometimes:
-- What does the user see when the AI fails?
-- Can the user correct or override it easily?
-- Does the failure mode damage trust or is it recoverable?
-
-**3. Build for the Slope, Not the Snapshot**
-Today's model limitations will be gone in 6–12 months. Design architecture that can adopt improved models without rebuilding the product.
-- Avoid hardcoding model-specific behaviours into core flows
-- Build abstraction layers between product logic and model calls
-
-**4. Evals from Day One**
-Before shipping any AI feature, define:
-- What does "correct" output look like? (eval criteria)
-- How will you measure accuracy/quality in production?
-- What observability exists to catch regressions?
-
-**5. Flywheels Over First-Mover**
-Speed to market matters less than building a data feedback loop:
-- Log user corrections and overrides → training signal
-- Track where users abandon AI output → quality signal
-- Measure where AI saves the most time → value signal
-
-### Common AI PM Mistakes
-
-| Mistake | Better approach |
-|---|---|
-| AI for AI's sake | Start with a real user problem; AI is the implementation, not the goal |
-| Single-model architecture | Use specialised models per task; they outperform one general model |
-| Ignoring failure UX | Design error and fallback states before the happy path |
-| Skipping evals | Treat evals like unit tests — write them before shipping |
-| Over-automation | Keep humans in loops where they add value or catch errors |
+| Антипаттерн | Почему плохо | Лучший подход |
+|-------------|---------------|----------------|
+| Слишком много тиров (>4) | Паралич выбора, сложность поддержки | 3 тира + Enterprise custom |
+| Только feature gating | Пользователи обходят систему | Комбинируй feature + usage limits |
+| Нет free-тира И нет trial | Высокое трение, низкая конверсия | Минимум 14-дневный trial |
+| Цены скрыты на сайте | Сигналит «дорого» или «не уверены» | Показывай цены, если не Enterprise-sales motion |
+| Только annual-планы | Блокирует тех, кто хочет попробовать до коммита | Предлагай monthly с annual-скидкой |
 
 ---
 
-## Output Format for `_workspace/02_strategy.md`
+## Стратегия AI-продукта (при построении AI-powered фич)
+
+Применяй эти принципы, когда инициатива включает AI/ML — в дополнение к стандартным фреймворкам выше.
+
+### Основные решения, которые принять первыми
+
+**1. Определи границу Human-AI**
+Что AI решает автономно? Что требует подтверждения человека? Это первичное продуктовое решение — не выбор модели.
+
+| AI решает | Человек решает |
+|-----------|----------------|
+| [Действия с высокой уверенностью, низкими ставками] | [Решения с низкой уверенностью, высокими ставками] |
+
+**2. Дизайнь под «squishiness»**
+Даже при 99% точности 1% взаимодействий провалится. Проектируй UX, предполагая, что AI иногда ошибётся:
+- Что видит пользователь, когда AI фейлит?
+- Может ли пользователь легко исправить или переопределить?
+- Режим отказа разрушает доверие или восстановим?
+
+**3. Строй под наклон, не под снимок**
+Сегодняшние ограничения модели уйдут через 6–12 месяцев. Проектируй архитектуру так, чтобы принимать улучшенные модели без перестройки продукта.
+- Избегай жёсткого кодирования модель-специфичного поведения в ключевых флоу
+- Строй абстракционные слои между продуктовой логикой и вызовами моделей
+
+**4. Evals с первого дня**
+Перед релизом любой AI-фичи определи:
+- Как выглядит «правильный» вывод? (eval-критерии)
+- Как будешь измерять точность/качество в продакшне?
+- Какой observability ловит регрессии?
+
+**5. Flywheels важнее first-mover**
+Скорость выхода на рынок менее важна, чем построение feedback-петли по данным:
+- Логируй пользовательские корректировки и override'ы → сигнал для обучения
+- Отслеживай, где пользователи бросают AI-output → сигнал качества
+- Измеряй, где AI экономит больше всего времени → сигнал ценности
+
+### Типичные ошибки AI PM
+
+| Ошибка | Лучший подход |
+|--------|----------------|
+| AI ради AI | Начинай с реальной проблемы пользователя; AI — это реализация, не цель |
+| Одномодельная архитектура | Используй специализированные модели на задачу; они обгоняют одну общую |
+| Игнорирование failure UX | Проектируй error и fallback-состояния до happy path |
+| Пропуск evals | Относись к evals как к юнит-тестам — пиши их до релиза |
+| Пересбор автоматизации | Держи людей в петлях, где они добавляют ценность или ловят ошибки |
+
+---
+
+## Формат вывода для `_workspace/02_strategy.md`
 
 ```markdown
-# Stage 2: Strategy & Prioritization
+# Стадия 2: Стратегия и приоритизация
 
 ## OKR Alignment
-| Objective | Key Result | Contribution |
-|-----------|-----------|--------------|
-| ... | ... | High/Medium/Low |
+| Objective | Key Result | Вклад |
+|-----------|-----------|--------|
+| ... | ... | Высокий/Средний/Низкий |
 
 ## RICE Score
-| Initiative | Reach | Impact | Confidence | Effort | RICE Score |
-|------------|-------|--------|------------|--------|-----------|
-| [This feature] | X | X | X% | X | **XX** |
-| [Competing initiative A] | ... | ... | ... | ... | **XX** |
+| Инициатива | Reach | Impact | Confidence | Effort | RICE Score |
+|------------|-------|--------|------------|--------|------------|
+| [Эта фича] | X | X | X% | X | **XX** |
+| [Конкурирующая инициатива A] | ... | ... | ... | ... | **XX** |
 
-**Winner / Recommended priority:** [Feature name] with RICE score of [X]
+**Победитель / Рекомендуемый приоритет:** [Название фичи] с RICE-скором [X]
 
-## MoSCoW Classification
-- **Must Have:** [list]
-- **Should Have:** [list]
-- **Could Have:** [list]
-- **Won't Have:** [list]
+## Классификация MoSCoW
+- **Must Have:** [список]
+- **Should Have:** [список]
+- **Could Have:** [список]
+- **Won't Have:** [список]
 
-## Portfolio Position
-Type: Quick Win / Strategic Bet / Maintenance / Debt
-Rationale: [why]
+## Позиция в портфеле
+Тип: Quick Win / Strategic Bet / Maintenance / Debt
+Обоснование: [почему]
 
-## Stakeholder Alignment Status
-- [ ] Engineering: [name] — [status]
-- [ ] Design: [name] — [status]
-- [ ] Business/Legal: [status]
-- [ ] Executive: [name] — [status]
+## Статус выравнивания стейкхолдеров
+- [ ] Engineering: [имя] — [статус]
+- [ ] Design: [имя] — [статус]
+- [ ] Business/Legal: [статус]
+- [ ] Executive: [имя] — [статус]
 
-## RACI Matrix
-[Include if PROJECT_TYPE is Product, Enterprise B2B, or Outsource]
+## Матрица RACI
+[Включи, если PROJECT_TYPE — Product, Enterprise B2B или Outsource]
 
-## PMF Assessment
-[Include if PROJECT_TYPE is Product or Enterprise B2B — stage, signals, impact on prioritization]
+## Оценка PMF
+[Включи, если PROJECT_TYPE — Product или Enterprise B2B — стадия, сигналы, влияние на приоритизацию]
 
-## Decision
-**Recommendation:** Build now / Build next quarter / Defer / Kill
-**Rationale:** [2-3 sentences]
+## Решение
+**Рекомендация:** Строить сейчас / Строить в следующем квартале / Отложить / Убить
+**Обоснование:** [2-3 предложения]
 
-## Open Questions Before PRD
-- [Question 1]
+## Открытые вопросы до PRD
+- [Вопрос 1]
 - ...
 ```

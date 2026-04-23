@@ -1,53 +1,53 @@
 ---
 name: PM Workflow Orchestrator
-description: This skill should be used when the user asks to "start a PM workflow", "work through product stages", "do product discovery", "help me be a product manager", "run the PM pipeline", "work on a product feature end to end", "guide me through PM process", "start with discovery and write a PRD", or any request that involves multiple PM stages together. This skill directs users to the /pm command and explains the orchestration system.
+description: Этот скилл активируется, когда пользователь просит "запустить PM workflow", "пройти по продуктовым стадиям", "провести продуктовый discovery", "помоги быть продакт-менеджером", "запусти PM-пайплайн", "провести фичу от и до", "проведи меня через процесс PM", "начнём с discovery и напишем PRD" или любой запрос, охватывающий сразу несколько PM-стадий. Скилл направляет пользователя к команде /pm и объясняет систему оркестрации.
 version: 1.0.0
 ---
 
-# PM Workflow Orchestrator
+# PM Workflow Orchestrator (Оркестратор рабочего процесса PM)
 
-This skill activates the full Product Manager pipeline. It covers all 5 stages from problem discovery to sprint planning.
+Этот скилл активирует полный пайплайн продакт-менеджера. Он охватывает все 5 стадий — от обнаружения проблемы до планирования спринта.
 
-## How to Start
+## Как запустить
 
-Direct the user to run:
+Попроси пользователя выполнить команду:
 ```
 /pm
 ```
 
-The `/pm` command will:
-1. Ask them to choose an **orchestration mode** (mandatory before anything starts)
-2. Ask which **stage** to start from (flexible — can jump to any stage)
-3. Collect product/feature context
-4. Run through selected stages sequentially, saving all outputs to `_workspace/`
+Команда `/pm` сделает следующее:
+1. Попросит выбрать **режим оркестрации** (обязательно до начала работы)
+2. Спросит, с какой **стадии** начать (гибко — можно прыгнуть на любую)
+3. Соберёт контекст о продукте/фиче
+4. Последовательно пройдёт выбранные стадии, сохраняя все результаты в `_workspace/`
 
-## The 5 Stages
+## 5 стадий
 
-| Stage | Skill | Output File |
-|-------|-------|-------------|
-| 1. Discovery & Problem Definition | `problem-definition` | `_workspace/01_research.md` |
-| 2. Strategy & Prioritization | `pm-strategy` | `_workspace/02_strategy.md` |
-| 3. PRD Writing | `writing-prds` | `_workspace/03_prd.md` |
-| 4. Execution & User Stories | `pm-execution` | `_workspace/04_user_stories.md` |
-| 5. Sprint Planning & Review | `sprint-planning` | `_workspace/05_sprint.md` |
+| Стадия | Скилл | Выходной файл |
+|--------|-------|---------------|
+| 1. Discovery и определение проблемы | `problem-definition` | `_workspace/01_research.md` |
+| 2. Стратегия и приоритизация | `pm-strategy` | `_workspace/02_strategy.md` |
+| 3. Написание PRD | `writing-prds` | `_workspace/03_prd.md` |
+| 4. Execution и User Stories | `pm-execution` | `_workspace/04_user_stories.md` |
+| 5. Планирование спринта и ревью | `sprint-planning` | `_workspace/05_sprint.md` |
 
-## Orchestration Modes
+## Режимы оркестрации
 
-- **Solo Sprint** — different expert persona at each stage (researcher → strategist → PRD writer → tech analyst → scrum master)
-- **Skill Chain** — pure sequential skill execution, no persona switching
-- **Domain Deep-Dive** — single Senior PM voice across all stages
-- **Multi-Agent Handoff** — reviewer agent validates each stage output before proceeding (up to 2 revision iterations)
+- **Solo Sprint** — на каждой стадии включается отдельная экспертная персона (исследователь → стратег → автор PRD → технический аналитик → скрам-мастер)
+- **Skill Chain** — чисто последовательное выполнение скиллов без смены персон
+- **Domain Deep-Dive** — единый голос Senior PM на всех стадиях
+- **Multi-Agent Handoff** — агент-ревьюер проверяет результат каждой стадии перед переходом дальше (до 2 итераций правок)
 
-## File-Based State Protocol
+## Протокол файлового состояния
 
-All stage outputs are saved as markdown files in `_workspace/`. Each stage reads the outputs of all previous stages as context. This means:
-- Stages are resumable — if `_workspace/` already has files, `/pm` picks up from where you left off
-- You can manually edit any `_workspace/` file to correct or enrich data before the next stage runs
-- The full audit trail of decisions is preserved in `_workspace/`
+Результаты каждой стадии сохраняются в виде markdown-файлов в `_workspace/`. Каждая стадия читает результаты всех предыдущих стадий как контекст. Это означает, что:
+- Стадии возобновляемы — если в `_workspace/` уже есть файлы, `/pm` продолжит с места остановки
+- Любой файл в `_workspace/` можно вручную отредактировать, чтобы исправить или дополнить данные перед следующей стадией
+- Полный аудит-трейл решений сохраняется в `_workspace/`
 
-## When NOT to use /pm
+## Когда НЕ использовать /pm
 
-For individual stage work only (e.g., "just write a PRD for me"), the specialized skills activate directly:
-- `problem-definition` skill — for discovery work only
-- `writing-prds` skill — for PRD-only tasks
-- `sprint-planning` skill — for sprint planning only
+Для работы только над одной стадией (например, "просто напиши мне PRD") специализированные скиллы активируются напрямую:
+- скилл `problem-definition` — только для discovery-работы
+- скилл `writing-prds` — только для задач с PRD
+- скилл `sprint-planning` — только для планирования спринта

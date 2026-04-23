@@ -1,43 +1,43 @@
 ---
 name: PM Execution & User Stories
-description: This skill should be used when the user asks to "write user stories", "break down the PRD into tasks", "create acceptance criteria", "decompose features for developers", "write a design brief", "create a tech spec brief", "translate requirements for engineering", "define epics and stories", "prepare for development", "create a backlog", or needs to convert a PRD into actionable work items for the development team. Activates for Stage 4 of the PM pipeline.
+description: Этот скилл активируется, когда пользователь просит «написать User Stories», «разбить PRD на задачи», «создать acceptance criteria», «декомпозировать фичи для разработчиков», «написать design brief», «создать tech spec brief», «перевести требования для инженерии», «определить эпики и истории», «подготовиться к разработке», «создать бэклог» — или когда нужно превратить PRD в рабочие элементы для команды разработки. Активируется для Стадии 4 PM-пайплайна.
 version: 1.0.0
 ---
 
-# Execution & User Stories
+# Execution & User Stories (Execution и User Stories)
 
-Stage 4 of the PM pipeline. Translates the PRD into work items that engineering and design can execute.
+Стадия 4 PM-пайплайна. Переводит PRD в рабочие элементы, которые может выполнить инженерия и дизайн.
 
-## The Bridge Role
+## Роль моста
 
-At this stage, the PM is a translator between business requirements and technical execution. The output must be:
-- **Unambiguous** — engineers shouldn't have to guess what done looks like
-- **Independent** — stories should be shippable individually where possible
-- **Testable** — every story has clear acceptance criteria
-- **Sized** — enough context for the team to estimate
-
----
-
-## Epic → Story → Task Hierarchy
-
-```
-Epic (weeks/months)
-  └── User Story (days)
-        └── Task / Subtask (hours)
-```
-
-**Epic:** A large body of work that delivers a major capability.
-**User Story:** A unit of value from the user's perspective, deliverable in one sprint.
-**Task:** A specific technical implementation step (owned by engineers, not PM).
+На этой стадии PM — переводчик между бизнес-требованиями и технической реализацией. Выход должен быть:
+- **Однозначным** — инженерам не должно приходиться гадать, как выглядит «готово»
+- **Независимым** — истории, где возможно, должны отправляться по отдельности
+- **Тестируемым** — у каждой истории чёткие acceptance criteria
+- **Оценённым** — достаточно контекста для оценки командой
 
 ---
 
-## User Story Format
+## Иерархия Epic → Story → Task
 
-**Standard format:**
-> "As a **[user role]**, I want to **[action/capability]** so that **[benefit/value]**."
+```
+Epic (недели/месяцы)
+  └── User Story (дни)
+        └── Task / Subtask (часы)
+```
 
-**Acceptance Criteria format (Given/When/Then):**
+**Epic:** Крупный блок работы, доставляющий значимую возможность.
+**User Story:** Единица ценности с точки зрения пользователя, доставляемая за один спринт.
+**Task:** Конкретный технический шаг реализации (владеют инженеры, не PM).
+
+---
+
+## Формат User Story
+
+**Стандартный формат:**
+> «Как **[роль пользователя]**, я хочу **[действие/возможность]**, чтобы **[выгода/ценность]**».
+
+**Формат Acceptance Criteria (Given/When/Then):**
 ```
 Given [precondition/context]
 When [user action]
@@ -45,249 +45,249 @@ Then [expected system behavior]
 And [additional expected behavior]
 ```
 
-**Definition of Done (global, applies to all stories):**
-- [ ] Functionality matches acceptance criteria
-- [ ] Unit tests written and passing
-- [ ] Design QA approved
-- [ ] No new errors in monitoring
-- [ ] Product review passed
+**Definition of Done (глобальное, применимо ко всем историям):**
+- [ ] Функциональность соответствует acceptance criteria
+- [ ] Юнит-тесты написаны и проходят
+- [ ] Design QA утвердил
+- [ ] В мониторинге нет новых ошибок
+- [ ] Product review пройден
 
 ---
 
-## Estimation Model
+## Модель оценки
 
-### Primary: Fibonacci SP + 3D Estimation
+### Первичная: Fibonacci SP + 3D-оценка
 
-Use Fibonacci Story Points as the primary estimation method across all modes:
+Используй Story Points по Фибоначчи как основной метод оценки во всех режимах:
 
-| SP | Effort level | Rule |
-|----|-------------|------|
-| 1 | Few hours — trivial, fully understood | |
-| 3 | 1–2 days — small, well-scoped | |
-| 5 | 3–5 days — medium complexity, some unknowns | |
-| 8 | ~1 week — complex, significant unknowns | |
-| 13 | 1–2 weeks — large; consider splitting | |
-| **21+** | **Must decompose before sprint planning** | Hard rule — no exceptions |
+| SP | Уровень усилий | Правило |
+|----|-----------------|---------|
+| 1 | Несколько часов — тривиально, полностью понятно | |
+| 3 | 1–2 дня — маленькая, хорошо очерченная | |
+| 5 | 3–5 дней — средняя сложность, есть неизвестные | |
+| 8 | ~1 неделя — сложная, значимые неизвестные | |
+| 13 | 1–2 недели — большая; подумай о разбиении | |
+| **21+** | **Обязательно декомпозировать до планирования спринта** | Жёсткое правило — без исключений |
 
-**3D Estimation Model** *(prevents underestimation)*
+**Модель 3D-оценки** *(предотвращает недооценку)*
 
-Rate each story across three dimensions (1–5):
-- **Technical Complexity** — How difficult is the implementation?
-- **Domain Complexity** — How well does the team understand this product area?
-- **Uncertainty** — How many unknowns remain unresolved?
+Оцени каждую историю по трём измерениям (1–5):
+- **Техническая сложность** — Насколько сложна реализация?
+- **Доменная сложность** — Насколько хорошо команда понимает эту продуктовую область?
+- **Неопределённость** — Сколько неизвестных остаётся нерешёнными?
 
-> **Final SP = max(Technical, Domain, Uncertainty)** — not the average.
-> Using the maximum accounts for the worst-case risk dimension and prevents optimism bias.
+> **Итоговая SP = max(Техническая, Доменная, Неопределённость)** — не среднее.
+> Максимум учитывает наихудшее измерение риска и предотвращает ошибку оптимизма.
 
-### Optional: T-shirt Sizing (early rough estimates only)
+### Опционально: T-shirt Sizing (только для ранних грубых оценок)
 
-Use T-shirt sizes (XS/S/M/L/XL) only for initial high-level scoping before detailed estimation. Map to Fibonacci before sprint planning:
+Используй T-shirt размеры (XS/S/M/L/XL) только для начального высокоуровневого оценивания до детального estimate. Перед планированием спринта переводи в Фибоначчи:
 
-| T-shirt | Fibonacci SP | Typical effort |
-|---------|-------------|----------------|
-| XS | 1 | Few hours |
-| S | 3 | 1–2 days |
-| M | 5 | 3–5 days |
-| L | 8–13 | 1–2 weeks |
-| XL | 21+ | Must decompose |
-
----
-
-## Story Writing Checklist
-
-For each user story, verify:
-- [ ] Written from the user's perspective (not technical)
-- [ ] Has a clear "so that" — the business/user value is explicit
-- [ ] Acceptance criteria are specific and testable
-- [ ] Edge cases and error states are covered
-- [ ] Dependencies on other stories are noted
-- [ ] Fibonacci SP estimate with 3D scoring is included
+| T-shirt | Fibonacci SP | Типичные усилия |
+|---------|--------------|------------------|
+| XS | 1 | Несколько часов |
+| S | 3 | 1–2 дня |
+| M | 5 | 3–5 дней |
+| L | 8–13 | 1–2 недели |
+| XL | 21+ | Обязательно декомпозировать |
 
 ---
 
-## Technical Considerations Template
+## Чеклист написания историй
 
-For each epic, document for engineers:
+Для каждой User Story проверь:
+- [ ] Написана с точки зрения пользователя (не техническая)
+- [ ] Есть чёткое «чтобы» — бизнес/пользовательская ценность явная
+- [ ] Acceptance criteria конкретны и тестируемы
+- [ ] Крайние случаи и состояния ошибок покрыты
+- [ ] Зависимости от других историй отмечены
+- [ ] Включена оценка Fibonacci SP с 3D-скорингом
+
+---
+
+## Шаблон технических аспектов
+
+Для каждого эпика задокументируй для инженеров:
 ```
-## Technical Considerations: [Epic Name]
+## Технические аспекты: [Название эпика]
 
-### Data Model Changes
-- [New fields, tables, relationships]
+### Изменения модели данных
+- [Новые поля, таблицы, связи]
 
-### API Changes
-- [New endpoints or modifications]
+### Изменения API
+- [Новые endpoint'ы или модификации]
 
-### Performance Considerations
-- [Expected load, latency requirements]
+### Аспекты производительности
+- [Ожидаемая нагрузка, требования по latency]
 
-### Security & Privacy
-- [Data sensitivity, auth requirements]
+### Безопасность и приватность
+- [Чувствительность данных, требования к аутентификации]
 
-### Dependencies
-- [Other systems, services, or teams]
+### Зависимости
+- [Другие системы, сервисы или команды]
 
-### Open Technical Questions
-- [Questions for engineering to resolve]
-```
-
----
-
-## Design Brief Template
-
-For each epic, document for designers:
-```
-## Design Brief: [Epic Name]
-
-### User Flow Summary
-[Step-by-step narrative of the user journey]
-
-### Key Screens / States
-- [Screen 1]: [what it shows, key actions]
-- [Screen 2]: ...
-
-### Edge Cases to Design For
-- Empty state: [what shows when there's no data]
-- Error state: [what shows when something fails]
-- Loading state: [what shows while waiting]
-
-### Constraints
-- [Technical limitations that affect design]
-- [Platform/accessibility requirements]
-
-### Success Criteria for Design
-- [What "design done" looks like]
+### Открытые технические вопросы
+- [Вопросы для инженерии]
 ```
 
 ---
 
-## Design Handoff & Review Process
+## Шаблон Design Brief
 
-### Design Review Milestone
+Для каждого эпика задокументируй для дизайнеров:
+```
+## Design Brief: [Название эпика]
 
-Before engineering starts, design must pass a formal review. Include this as a gate in the sprint planning process.
+### Сводка user flow
+[Пошаговый нарратив путешествия пользователя]
 
-**Design Review Checklist:**
-- [ ] All key screens designed (happy path + edge cases)
-- [ ] Empty states, error states, and loading states defined
-- [ ] Responsive breakpoints specified (if applicable)
-- [ ] Interaction patterns documented (hover, click, transition animations)
-- [ ] Accessibility reviewed (contrast ratios, focus states, screen reader labels)
-- [ ] Design tokens / component library used consistently
-- [ ] Handoff annotations added (spacing, sizing, interaction notes)
+### Ключевые экраны / состояния
+- [Экран 1]: [что показывает, ключевые действия]
+- [Экран 2]: ...
 
-### Figma / Design File Structure Guidelines
+### Крайние случаи для дизайна
+- Empty state: [что показывается, когда нет данных]
+- Error state: [что показывается, когда что-то сломалось]
+- Loading state: [что показывается во время ожидания]
 
-Recommend this structure for design files to keep handoff clean:
+### Ограничения
+- [Технические ограничения, влияющие на дизайн]
+- [Требования платформы / accessibility]
+
+### Критерии успеха для дизайна
+- [Как выглядит «дизайн готов»]
+```
+
+---
+
+## Design Handoff и процесс ревью
+
+### Milestone Design Review
+
+До старта инженерии дизайн должен пройти формальное ревью. Включи это как gate в процесс планирования спринта.
+
+**Чеклист Design Review:**
+- [ ] Спроектированы все ключевые экраны (happy path + крайние случаи)
+- [ ] Определены empty states, error states и loading states
+- [ ] Указаны responsive breakpoints (если применимо)
+- [ ] Задокументированы паттерны взаимодействия (hover, click, переходы)
+- [ ] Проведено accessibility-ревью (коэффициенты контраста, focus states, screen reader-метки)
+- [ ] Design tokens / component library использованы согласованно
+- [ ] Добавлены annotations для handoff (отступы, размеры, заметки по взаимодействию)
+
+### Рекомендации по структуре Figma / дизайн-файлов
+
+Рекомендуется такая структура дизайн-файлов, чтобы handoff был чистым:
 
 ```
-📁 [Feature Name]
-├── 📄 Cover — Feature name, status, date, links
-├── 📄 User Flow — End-to-end flow diagram
-├── 📄 Screens — All screens organized by state
+📁 [Название фичи]
+├── 📄 Cover — Название фичи, статус, дата, ссылки
+├── 📄 User Flow — End-to-end flow-диаграмма
+├── 📄 Screens — Все экраны, организованные по состояниям
 │   ├── Default state
 │   ├── Empty state
 │   ├── Error state
 │   ├── Loading state
 │   └── Edge cases
-├── 📄 Components — New or modified components (linked to design system)
-├── 📄 Responsive — Mobile / Tablet / Desktop variants
-└── 📄 Prototype — Interactive prototype link
+├── 📄 Components — Новые или модифицированные компоненты (связанные с дизайн-системой)
+├── 📄 Responsive — Mobile / Tablet / Desktop-варианты
+└── 📄 Prototype — Ссылка на интерактивный прототип
 ```
 
-**Naming convention:** `[Feature]-[Screen]-[State]` (e.g., `Checkout-Cart-EmptyState`)
+**Соглашение об именовании:** `[Feature]-[Screen]-[State]` (например, `Checkout-Cart-EmptyState`)
 
-### Design QA Process
+### Процесс Design QA
 
-After engineering implements the feature, run a Design QA pass:
+После того как инженерия реализовала фичу, проведи Design QA:
 
-**Design QA Checklist:**
-- [ ] Visual accuracy — pixel-level match to design file
-- [ ] Spacing and alignment — matches design tokens
-- [ ] Typography — correct fonts, sizes, weights, line heights
-- [ ] Colors — match design system tokens (check dark mode if applicable)
-- [ ] Interactive states — hover, active, focus, disabled all correct
-- [ ] Responsive behavior — tested on mobile, tablet, desktop breakpoints
-- [ ] Animations / transitions — timing and easing match spec
-- [ ] Edge cases — long text, missing images, empty data render correctly
+**Чеклист Design QA:**
+- [ ] Визуальная точность — pixel-level-соответствие дизайн-файлу
+- [ ] Отступы и выравнивание — соответствуют design tokens
+- [ ] Типографика — правильные шрифты, размеры, вес, line heights
+- [ ] Цвета — соответствуют токенам дизайн-системы (проверь dark mode, если применимо)
+- [ ] Интерактивные состояния — hover, active, focus, disabled — всё правильно
+- [ ] Responsive-поведение — протестировано на mobile, tablet, desktop breakpoints
+- [ ] Анимации / переходы — тайминг и easing соответствуют спеке
+- [ ] Крайние случаи — длинный текст, отсутствующие изображения, пустые данные рендерятся правильно
 
-**Process:**
-1. Designer reviews on staging environment
-2. Files bugs as "Design QA" labeled tickets
-3. Engineering fixes before PM review
-4. Designer signs off → ready for PM acceptance
+**Процесс:**
+1. Дизайнер проверяет на staging-окружении
+2. Заводит баги с лейблом «Design QA»
+3. Инженерия правит до PM-ревью
+4. Дизайнер подписывает → готово к приёмке PM
 
 ---
 
-## Experiment Design *(for validating solutions before full rollout)*
+## Дизайн экспериментов *(для валидации решений до полного rollout)*
 
-Use when you want to run an A/B test or phased rollout with measurable success criteria before committing to full development.
+Используй, когда хочешь провести A/B-тест или фазовый rollout с измеримыми критериями успеха до полной разработки.
 
-### Hypothesis Ladder
+### Лестница гипотез
 
-Work from belief to measurable prediction before designing the experiment:
+Работай от веры к измеримому предсказанию до проектирования эксперимента:
 
-1. **Belief** — "Users struggle to discover this feature"
-2. **Hypothesis** — "Adding a persistent entry point in the nav will increase discoverability"
-3. **Prediction** — "Feature adoption rate will increase by ≥15%"
-4. **Metric** — "% of active users who trigger Feature X at least once in 7 days"
+1. **Belief** — «Пользователи с трудом находят эту фичу»
+2. **Hypothesis** — «Добавление постоянной точки входа в навигации увеличит discoverability»
+3. **Prediction** — «Adoption rate фичи вырастет на ≥15%»
+4. **Metric** — «% активных пользователей, триггернувших Feature X хотя бы раз за 7 дней»
 
-### Pre-Commitment Template
+### Шаблон Pre-Commitment
 
-Write this **before looking at any results** — this is the primary anti-bias mechanism.
+Пиши это **до того, как посмотришь какие-либо результаты** — это основной механизм против bias.
 
 ```
-Experiment: [name]
-Start date: [date] | Minimum run: [N days — must complete before evaluating]
+Эксперимент: [название]
+Дата старта: [дата] | Минимальный прогон: [N дней — должен завершиться до оценки]
 
-Hypothesis: [one sentence]
-Primary metric: [metric] | Baseline: [X%] | MDE: [Y% — minimum detectable effect]
-Guardrail metrics: [metric 1], [metric 2] — must NOT worsen
+Гипотеза: [одно предложение]
+Основная метрика: [метрика] | Baseline: [X%] | MDE: [Y% — минимальный детектируемый эффект]
+Guardrail-метрики: [метрика 1], [метрика 2] — НЕ должны ухудшиться
 
-Ship if:    Primary metric lifts ≥ MDE AND all guardrails held
-Don't ship: Primary metric shows no meaningful lift OR any guardrail breaks
-Extend if:  Direction positive but below MDE (extend max [N] additional days)
-Kill if:    Primary metric is negative with statistical significance
+Шипим, если:       Основная метрика поднимается ≥ MDE И все guardrails держатся
+Не шипим, если:    Основная метрика не показывает значимого подъёма ИЛИ сломан любой guardrail
+Продлеваем, если:  Направление положительное, но ниже MDE (продлить максимум на [N] дней)
+Убиваем, если:     Основная метрика отрицательна со статистической значимостью
 ```
 
-### Anti-Bias Checks
+### Проверки против bias
 
-- **Novelty effect**: plot day-by-day delta (not just aggregate total) — verify lift holds after week 2
-- **Calculate MDE before starting**: required sample size must be achievable within the planned timeline
-- **Guardrails are non-negotiable**: a primary metric lift does NOT override a broken guardrail metric
-- **Pre-commit to interpretation**: agree what "directionally positive but inconclusive" means (in %) before results are in
+- **Novelty-эффект**: строй день-за-днём дельту (не только агрегат) — убедись, что подъём держится после недели 2
+- **Рассчитай MDE до старта**: требуемый размер выборки должен быть достижим в запланированном таймфрейме
+- **Guardrails нерушимы**: подъём основной метрики НЕ перевешивает сломанный guardrail
+- **Pre-commit к интерпретации**: согласуй, что значит «directionally positive but inconclusive» (в %) до того, как придут результаты
 
 ---
 
-## Tracker Export Formats
+## Форматы экспорта в трекеры
 
-After generating user stories, produce an export-ready file that can be imported directly into a project tracker. Ask the user which format they need, or generate all three.
+После генерации User Stories создай файл, готовый к экспорту в трекер проекта. Спроси пользователя, какой формат нужен, или сгенерируй все три.
 
-### Option A: Jira CSV Import (`_workspace/04_export_jira.csv`)
+### Вариант A: Jira CSV Import (`_workspace/04_export_jira.csv`)
 
 ```csv
 Summary,Issue Type,Description,Priority,Story Points,Epic Link,Labels,Acceptance Criteria
 "[Story title]",Story,"As a [role], I want to [action] so that [benefit]",Medium,5,"[Epic name]","backend,api","Given [context], when [action], then [outcome]"
 ```
 
-**Jira CSV import notes:**
-- Summary = story title (max 255 chars)
+**Заметки по Jira CSV import:**
+- Summary = заголовок истории (макс 255 символов)
 - Issue Type: Epic, Story, Task, Sub-task
 - Priority: Highest, High, Medium, Low, Lowest
-- Labels: comma-separated inside quotes
-- Story Points: numeric (Fibonacci)
+- Labels: через запятую внутри кавычек
+- Story Points: число (Fibonacci)
 
-### Option B: Linear-compatible CSV (`_workspace/04_export_linear.csv`)
+### Вариант B: Linear-совместимый CSV (`_workspace/04_export_linear.csv`)
 
 ```csv
 Title,Description,Priority,Estimate,Label,Project
 "[Story title]","As a [role], I want to [action] so that [benefit]\n\nAcceptance Criteria:\n- Given...",2,5,"Feature","[Project name]"
 ```
 
-**Linear priority mapping:** 0=No priority, 1=Urgent, 2=High, 3=Medium, 4=Low
+**Маппинг приоритетов Linear:** 0=No priority, 1=Urgent, 2=High, 3=Medium, 4=Low
 
-### Option C: Notion-compatible Markdown (`_workspace/04_export_notion.md`)
+### Вариант C: Notion-совместимый Markdown (`_workspace/04_export_notion.md`)
 
-Each story as a structured block with parseable metadata:
+Каждая история — структурированный блок с парсимыми метаданными:
 
 ```markdown
 ## [Story Title]
@@ -313,48 +313,48 @@ As a [role], I want to [action] so that [benefit].
 
 ---
 
-## Output Format for `_workspace/04_user_stories.md`
+## Формат вывода для `_workspace/04_user_stories.md`
 
 ```markdown
-# Stage 4: Execution & User Stories
+# Стадия 4: Execution и User Stories
 
-## Epics Overview
-| Epic | Description | Priority | Est. Size |
-|------|-------------|----------|-----------|
-| [Epic 1] | ... | Must Have | L |
+## Обзор эпиков
+| Epic | Описание | Приоритет | Оценка размера |
+|------|----------|-----------|----------------|
+| [Эпик 1] | ... | Must Have | L |
 
 ---
 
-## Epic 1: [Name]
+## Эпик 1: [Название]
 
 ### User Stories
 
-**Story 1.1: [Short name]**
-As a [role], I want to [action] so that [benefit].
+**Story 1.1: [Короткое название]**
+Как [роль], я хочу [действие], чтобы [выгода].
 
 **Acceptance Criteria:**
 - Given [context], when [action], then [outcome]
 - Given [context], when [action], then [outcome]
 
-**Estimate:** [X] SP (Tech: [1-5], Domain: [1-5], Uncertainty: [1-5])
-**Dependencies:** [story IDs or none]
+**Оценка:** [X] SP (Tech: [1-5], Domain: [1-5], Uncertainty: [1-5])
+**Зависимости:** [ID историй или нет]
 
 ---
 
-[Repeat for each story]
+[Повторять для каждой истории]
 
 ---
 
-## Technical Considerations
-[Fill template above for each epic]
+## Технические аспекты
+[Заполни шаблон выше для каждого эпика]
 
 ## Design Brief
-[Fill template above for each epic]
+[Заполни шаблон выше для каждого эпика]
 
-## Risks & Dependencies
-- [Risk 1] — Mitigation: [action]
-- [Dependency 1] — Owner: [team/person]
+## Риски и зависимости
+- [Риск 1] — Mitigation: [действие]
+- [Зависимость 1] — Владелец: [команда/человек]
 
-## Questions Before Sprint Planning
+## Вопросы до планирования спринта
 - [Q1]
 ```

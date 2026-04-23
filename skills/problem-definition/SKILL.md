@@ -1,485 +1,485 @@
 ---
 name: Problem Definition & Discovery
-description: This skill should be used when the user asks to "define the problem", "conduct user research", "run a discovery interview", "find user pain points", "do product discovery", "synthesize user feedback", "create JTBD statements", "validate a hypothesis", "run a custdev interview", "analyse competitors", "build a problem validation survey", "understand what users need", or needs to define and validate the core user problem before jumping to solutions. Activates for Stage 1 of the PM pipeline.
+description: Этот скилл активируется, когда пользователь просит «определить проблему», «провести пользовательское исследование», «провести discovery-интервью», «найти болевые точки пользователей», «провести продуктовый discovery», «синтезировать обратную связь пользователей», «сформулировать JTBD-утверждения», «валидировать гипотезу», «провести CustDev-интервью», «проанализировать конкурентов», «собрать опрос для валидации проблемы», «понять, что нужно пользователям» — или когда нужно определить и валидировать ключевую пользовательскую проблему, прежде чем перейти к решениям. Активируется для Стадии 1 PM-пайплайна.
 version: 2.0.0
 ---
 
-# Problem Definition & Discovery
+# Problem Definition & Discovery (Определение проблемы и discovery)
 
-Stage 1 of the PM pipeline. Define and validate the core user problem before any solution or feature discussion begins. The output is a clear, evidenced problem statement — not a feature list.
+Стадия 1 PM-пайплайна. Определи и валидируй ключевую проблему пользователя, прежде чем начнётся любое обсуждение решений или фич. Результат — чёткая, подкреплённая доказательствами формулировка проблемы, а не список фич.
 
-**Core rule:** Never propose solutions during this stage. Dig until the real problem is understood.
-
----
-
-## When to Run Discovery
-
-Start here when:
-- Writing a PRD for a new feature and the problem is not yet validated
-- Unsure whether the problem is real and how painful it is
-- Revisiting an existing feature that is underperforming
-- A stakeholder brings a feature request without evidence of the underlying need
+**Основное правило:** Никогда не предлагай решений на этой стадии. Копай, пока реальная проблема не станет понятна.
 
 ---
 
-## Pre-Discovery: Existing Artifacts Check
+## Когда запускать discovery
 
-Before starting research from scratch, ask the user if they already have any of the following artifacts. This saves time and ensures we build on existing data rather than duplicating work.
-
-**Ask the user:**
-> "Do you have any existing artifacts we can use as input? Select all that apply, or skip if starting from scratch."
-
-**Possible artifact types:**
-- **User interview transcripts / notes** — Previous CustDev sessions, call recordings, interview summaries
-- **Analytics data / dashboards** — Product analytics exports, funnel data, retention curves, cohort reports
-- **Support tickets / NPS feedback** — Zendesk exports, Intercom conversations, NPS survey results, app store reviews
-- **Competitive analysis** — Existing competitor research, market reports, industry benchmarks
-- **Stakeholder briefs / feature requests** — Internal documents describing the need, Slack threads, email chains
-- **Survey results** — Previously conducted surveys with quantitative data
-- **Existing PRD / spec / one-pager** — Earlier versions of requirements or product briefs
-- **Design artifacts** — Wireframes, mockups, prototypes, user flow diagrams
-- **Technical documentation** — Architecture diagrams, API docs, system constraints
-
-**If artifacts are provided:**
-1. Read and analyze each artifact
-2. Extract relevant findings into the appropriate sections below (pain points → Part 1, JTBD data → Part 2, etc.)
-3. Note the source and date of each artifact in the output — older data may need revalidation
-4. Identify gaps — what questions remain unanswered despite existing data?
-
-**If no artifacts exist:** Proceed with the full discovery flow as described below.
+Начинай отсюда, когда:
+- Пишешь PRD для новой фичи и проблема ещё не валидирована
+- Не уверен, реальна ли проблема и насколько она болит
+- Возвращаешься к существующей фиче, которая не работает
+- Стейкхолдер приносит feature request без доказательств лежащей в основе потребности
 
 ---
 
-## Discovery Track Selection
+## До discovery: проверка существующих артефактов
 
-Check `PROJECT_TYPE` from `_workspace/00_context.md` and apply the appropriate discovery track. Each track adjusts the research focus while using the same core frameworks below.
+Прежде чем начинать исследование с нуля, спроси пользователя, есть ли у него следующие артефакты. Это экономит время и гарантирует, что мы строим на существующих данных, а не дублируем работу.
 
-### Track: Product (B2C/B2B SaaS)
-Full discovery flow as described below. All sections apply. Focus on end-user pain points, market opportunity, and competitive positioning.
+**Спроси пользователя:**
+> «Есть ли уже какие-то артефакты, которые можно использовать как вход? Выбери все подходящие или пропусти, если стартуем с нуля».
 
-### Track: Enterprise B2B
-Additional focus areas:
-- **Buying committee mapping** — Identify all decision-makers: Economic Buyer, Technical Evaluator, Champion, End User, Blocker
-- **Procurement flow** — Document the buying process: RFP/RFI requirements, security questionnaire needs, legal/compliance review steps
-- **Multi-stakeholder pain points** — Interview at least 2 levels (end user + manager/buyer) — their problems are different
-- **Integration requirements** — Map existing enterprise stack (SSO, SIEM, data residency needs)
-- **Compliance & regulatory** — GDPR, SOC2, HIPAA, ISO 27001 — identify which apply
+**Возможные типы артефактов:**
+- **Транскрипты / заметки пользовательских интервью** — Предыдущие CustDev-сессии, записи звонков, краткие резюме интервью
+- **Аналитика / дашборды** — Выгрузки продуктовой аналитики, данные по воронкам, кривые retention, когортные отчёты
+- **Тикеты поддержки / фидбек NPS** — Выгрузки из Zendesk, переписка в Intercom, результаты NPS-опросов, отзывы из App Store
+- **Конкурентный анализ** — Существующие исследования конкурентов, рыночные отчёты, индустриальные бенчмарки
+- **Брифы стейкхолдеров / feature requests** — Внутренние документы с описанием потребности, треды в Slack, email-цепочки
+- **Результаты опросов** — Ранее проведённые опросы с количественными данными
+- **Существующий PRD / спецификация / one-pager** — Более ранние версии требований или продуктовых брифов
+- **Дизайн-артефакты** — Вайрфреймы, макеты, прототипы, user flow-диаграммы
+- **Техническая документация** — Архитектурные схемы, API docs, системные ограничения
 
-### Track: Outsource / Agency
-Additional focus areas:
-- **Client requirement clarification** — Document client's stated requirements vs. actual needs (they often diverge)
-- **Acceptance criteria alignment** — Get explicit sign-off criteria before starting work
-- **Change request process** — Define how scope changes are handled (impact assessment template, approval flow)
-- **Communication protocol** — Reporting frequency, escalation paths, demo schedule
-- **Client's existing ecosystem** — Tech stack constraints, brand guidelines, existing integrations
+**Если артефакты предоставлены:**
+1. Прочитай и проанализируй каждый артефакт
+2. Извлеки релевантные выводы в соответствующие секции ниже (pain points → Часть 1, данные JTBD → Часть 2 и т.д.)
+3. Пометь источник и дату каждого артефакта в выходном файле — старые данные могут требовать ревалидации
+4. Выяви пробелы — какие вопросы остаются без ответа несмотря на существующие данные?
 
-### Track: Internal System / Dashboard
-Additional focus areas:
-- **Internal user workflow mapping** — Shadow 2-3 users through their actual daily workflow
-- **Current tool audit** — What spreadsheets, scripts, manual processes does this replace?
-- **Data source inventory** — Map all data sources, access permissions, update frequencies
-- **Operational metrics** — What does the team measure today? What can't they measure but need to?
-- **Integration mapping** — Internal APIs, databases, third-party services that must connect
+**Если артефактов нет:** Пройди полный discovery-флоу, описанный ниже.
 
 ---
 
-## Part 1 — Qualitative Research (CustDev Interviews)
+## Выбор трека Discovery
 
-### Interview Protocol (45–60 min)
+Проверь `PROJECT_TYPE` в `_workspace/00_context.md` и применяй соответствующий discovery-трек. Каждый трек сдвигает фокус исследования, используя те же основные фреймворки ниже.
 
-**Warm-up (5 min)**
-- "Tell me about your role and a typical workday."
-- "How long have you been using [product/process]?"
+### Трек: Product (B2C/B2B SaaS)
+Полный discovery-флоу, как описано ниже. Применяются все секции. Фокус — болевые точки конечных пользователей, рыночная возможность и конкурентное позиционирование.
 
-**Problem Exploration (25 min)**
-- "Walk me through how you currently handle [task]."
-- "What happens when it doesn't work the way you want?"
-- "Can you recall a specific recent time? What exactly happened?"
-- "How often does this come up? What does it cost you?"
-- "What have you tried to fix it?"
+### Трек: Enterprise B2B
+Дополнительные фокусы:
+- **Маппинг buying committee** — Определи всех принимающих решения: Economic Buyer, Technical Evaluator, Champion, End User, Blocker
+- **Процесс закупки** — Задокументируй процесс: требования RFP/RFI, необходимость security-опросников, этапы legal/compliance-ревью
+- **Болевые точки нескольких стейкхолдеров** — Проведи интервью минимум на 2 уровнях (конечный пользователь + менеджер/покупатель) — их проблемы разные
+- **Требования к интеграциям** — Картируй существующий enterprise-стек (SSO, SIEM, требования к data residency)
+- **Комплаенс и регуляторика** — GDPR, SOC2, HIPAA, ISO 27001 — определи, что применимо
 
-**Solutions & Workarounds (15 min)**
-- "How do you manage today? What tools or hacks do you use?"
-- "What do you like about them? What frustrates you?"
-- "If you could change one thing, what would it be?"
+### Трек: Outsource / Agency
+Дополнительные фокусы:
+- **Уточнение требований клиента** — Задокументируй заявленные требования vs реальные потребности (они часто расходятся)
+- **Согласование acceptance criteria** — Получи явные критерии приёмки до начала работы
+- **Процесс change request** — Определи, как обрабатываются изменения скоупа (шаблон impact assessment, флоу согласования)
+- **Коммуникационный протокол** — Частота отчётности, пути эскалации, расписание demo
+- **Существующая экосистема клиента** — Ограничения технологического стека, брендбук, имеющиеся интеграции
 
-**Closing (5 min)**
-- "Is there anything important I haven't asked about?"
-- "Can you recommend someone else who faces the same problem?" *(snowball sampling)*
+### Трек: Internal System / Dashboard
+Дополнительные фокусы:
+- **Маппинг внутреннего workflow** — Пройди с 2–3 пользователями через их реальный ежедневный workflow
+- **Аудит текущих инструментов** — Какие таблицы, скрипты, ручные процессы это заменит?
+- **Инвентаризация источников данных** — Картируй все источники данных, права доступа, частоту обновления
+- **Операционные метрики** — Что команда измеряет сегодня? Что не может измерить, но нужно?
+- **Маппинг интеграций** — Внутренние API, БД, сторонние сервисы, которые нужно подключить
 
-### Rules of a Good Interview
+---
 
-- **No solutions** — explore the problem only; never say "what if we built X?"
-- **Past behaviour, not hypothetical** — "What did you do last time?" not "Would you use a feature that...?"
-- **Silence is fine** — pause after questions; let the person think
-- **Dig deeper** — follow every answer with "Can you say more about that?" or "What do you mean by [word]?"
-- **5 interviews minimum** before drawing conclusions; patterns emerge by interview 4–5
+## Часть 1 — Качественное исследование (CustDev-интервью)
 
-### Interview Recording Template
+### Протокол интервью (45–60 мин)
+
+**Разогрев (5 мин)**
+- «Расскажи о своей роли и типичном рабочем дне».
+- «Как давно ты используешь [продукт/процесс]?»
+
+**Исследование проблемы (25 мин)**
+- «Расскажи, как ты сейчас справляешься с [задачей]».
+- «Что происходит, когда это не работает так, как ты хочешь?»
+- «Можешь вспомнить конкретный недавний случай? Что именно произошло?»
+- «Как часто это возникает? Во что тебе это обходится?»
+- «Что ты пробовал, чтобы это исправить?»
+
+**Решения и обходные пути (15 мин)**
+- «Как ты управляешься сегодня? Какие инструменты или хаки используешь?»
+- «Что тебе в них нравится? Что раздражает?»
+- «Если бы ты мог изменить одну вещь — какую?»
+
+**Завершение (5 мин)**
+- «Есть что-то важное, о чём я не спросил?»
+- «Можешь порекомендовать кого-то ещё с такой же проблемой?» *(snowball sampling)*
+
+### Правила хорошего интервью
+
+- **Никаких решений** — исследуй только проблему; никогда не говори «а что если мы сделаем X?»
+- **Прошлое поведение, не гипотетика** — «Что ты сделал в прошлый раз?», а не «А пользовался бы ты фичей, которая...?»
+- **Тишина — это нормально** — после вопроса делай паузу, дай человеку подумать
+- **Копай глубже** — после каждого ответа спрашивай «Можешь сказать об этом подробнее?» или «Что ты имеешь в виду под [слово]?»
+- **Минимум 5 интервью** до выводов; паттерны появляются к 4–5 интервью
+
+### Шаблон записи интервью
 
 ```
-Respondent: [role, tenure, segment]
-Date:
-Key pain points:
+Респондент: [роль, стаж, сегмент]
+Дата:
+Ключевые болевые точки:
   1.
   2.
-Current workarounds:
+Текущие обходные пути:
   1.
-Verbatim quotes:
+Дословные цитаты:
   "..."
   "..."
-Insights (inferred, not stated):
+Инсайты (выведенные, не сказанные):
   1.
 ```
 
 ---
 
-## Part 2 — JTBD Synthesis
+## Часть 2 — Синтез JTBD
 
-Convert interview findings into Jobs-to-be-Done statements.
+Преобразуй выводы интервью в утверждения Jobs-to-be-Done.
 
-**Format:** "When I [situation/trigger], I want to [action/outcome], so that [deeper motivation]."
+**Формат:** «Когда я [ситуация/триггер], я хочу [действие/результат], чтобы [более глубокая мотивация]».
 
-**Example:**
-> "When I'm preparing for a client call, I want to quickly see the full interaction history, so that I don't ask about things already discussed and appear professional."
+**Пример:**
+> «Когда я готовлюсь к звонку с клиентом, я хочу быстро увидеть всю историю взаимодействий, чтобы не спрашивать про уже обсуждённое и выглядеть профессионально».
 
-Each JTBD has three dimensions — capture all three:
+У каждого JTBD три измерения — зафиксируй все три:
 
-| Dimension | Question to answer | Example |
-|-----------|-------------------|---------|
-| **Functional** | What task is the user trying to complete? | See interaction history in 10 seconds |
-| **Social** | How do they want to appear to others? | Look prepared and professional |
-| **Emotional** | How do they want to feel? | Confident, not embarrassed |
+| Измерение | Вопрос для ответа | Пример |
+|-----------|-------------------|--------|
+| **Функциональное** | Какую задачу пользователь пытается решить? | Увидеть историю взаимодействий за 10 секунд |
+| **Социальное** | Как он хочет выглядеть для других? | Выглядеть подготовленным и профессиональным |
+| **Эмоциональное** | Как он хочет себя чувствовать? | Уверенно, а не стыдно |
 
-Write 2–5 JTBD statements per discovery round. Rate each by:
-- **Frequency** — Daily / Weekly / Monthly / Occasionally
-- **Severity** — High (blocks work) / Medium (causes frustration) / Low (minor inconvenience)
+Напиши 2–5 JTBD-утверждений за раунд discovery. Оцени каждое по:
+- **Частоте** — Ежедневно / Еженедельно / Ежемесячно / Иногда
+- **Серьёзности** — Высокая (блокирует работу) / Средняя (раздражает) / Низкая (мелкое неудобство)
 
 ---
 
-### Job Map — 8-Step Structure (Outcome-Driven Innovation)
+### Job Map — 8-шаговая структура (Outcome-Driven Innovation)
 
-For each JTBD, map the full sequence of steps a user goes through to get the job done. Pain and opportunity concentrate in specific steps — not everywhere at once.
+Для каждого JTBD картируй полную последовательность шагов, которые пользователь проходит, чтобы выполнить работу. Боль и возможность концентрируются в конкретных шагах — не везде одновременно.
 
-| Step | Description | Question to ask |
-|------|-------------|----------------|
-| **1. Define** | Determine goals and plan the approach | "How does the user decide what they need?" |
-| **2. Locate** | Gather inputs and information needed | "How does the user find what they need?" |
-| **3. Prepare** | Set up the environment for execution | "What does the user have to set up first?" |
-| **4. Confirm** | Verify everything is ready before acting | "How does the user make sure it's correct?" |
-| **5. Execute** | Perform the core action of the job | "What is the main action the user takes?" |
-| **6. Monitor** | Track progress and check for problems | "How does the user know if it's working?" |
-| **7. Modify** | Adjust when something goes wrong | "What does the user do when it fails?" |
-| **8. Conclude** | Wrap up and hand off the outcome | "How does the user finish and move on?" |
+| Шаг | Описание | Вопрос |
+|-----|----------|--------|
+| **1. Define** | Определить цели и спланировать подход | «Как пользователь решает, что ему нужно?» |
+| **2. Locate** | Собрать нужные входы и информацию | «Как пользователь находит то, что ему нужно?» |
+| **3. Prepare** | Подготовить среду для выполнения | «Что пользователь должен настроить первым?» |
+| **4. Confirm** | Убедиться, что всё готово, перед действием | «Как пользователь проверяет, что всё правильно?» |
+| **5. Execute** | Выполнить ключевое действие работы | «Какое главное действие совершает пользователь?» |
+| **6. Monitor** | Отслеживать прогресс и искать проблемы | «Как пользователь понимает, работает ли это?» |
+| **7. Modify** | Корректировать, когда что-то идёт не так | «Что пользователь делает, когда это ломается?» |
+| **8. Conclude** | Завершить и передать результат | «Как пользователь заканчивает и переходит дальше?» |
 
-**How to use the Job Map:**
-1. Write the JTBD statement first
-2. Walk through each of the 8 steps for that job
-3. Mark which steps generate the most complaints / workarounds in interviews
-4. Those steps = your highest-opportunity areas
+**Как использовать Job Map:**
+1. Сначала напиши JTBD-утверждение
+2. Пройди по каждому из 8 шагов для этой работы
+3. Отметь, на каких шагах в интервью возникает больше всего жалоб / обходных путей
+4. Эти шаги = твои области с наибольшей возможностью
 
-**Opportunity Score (per step):**
+**Opportunity Score (на шаг):**
 
 > `Opportunity Score = Importance + max(Importance − Satisfaction, 0)`
 
-Rate Importance and Satisfaction on a 1–10 scale (from interviews/survey). Scores ≥ 15 = high-priority opportunity. This formula weights under-served importance more than over-served satisfaction.
+Оцени Importance и Satisfaction по шкале 1–10 (из интервью/опросов). Оценки ≥ 15 = высокоприоритетная возможность. Эта формула сильнее взвешивает неудовлетворённую важность, чем переудовлетворённое удовлетворение.
 
-| Step | Importance (1–10) | Satisfaction (1–10) | Opportunity Score |
-|------|-------------------|--------------------|--------------------|
+| Шаг | Importance (1–10) | Satisfaction (1–10) | Opportunity Score |
+|-----|-------------------|---------------------|-------------------|
 | Define | | | |
 | Locate | | | |
 | ... | | | |
 
 ---
 
-## Part 2.5 — User Journey Mapping *(Optional — use when the problem spans multiple steps or touchpoints)*
+## Часть 2.5 — User Journey Mapping *(Опционально — используй, когда проблема охватывает несколько шагов или touchpoint'ов)*
 
-Map the user's end-to-end experience through the problem space to identify where pain concentrates.
+Картируй end-to-end опыт пользователя в проблемном пространстве, чтобы определить, где концентрируется боль.
 
-**Choose your map type:**
+**Выбери тип карты:**
 
-| Type | Use when |
-|------|----------|
-| **Current State** | Documenting the problem as it exists today (most common in Stage 1) |
-| **Future State** | Validating a proposed solution concept |
-| **Day-in-the-Life** | Understanding broader context beyond a single task |
-| **Service Blueprint** | Mapping frontstage + backstage for complex multi-team services |
+| Тип | Когда использовать |
+|-----|--------------------|
+| **Current State** | Фиксируешь проблему «как есть сегодня» (чаще всего на Стадии 1) |
+| **Future State** | Валидируешь концепцию предлагаемого решения |
+| **Day-in-the-Life** | Разбираешься с более широким контекстом за пределами одной задачи |
+| **Service Blueprint** | Картируешь frontstage + backstage для сложных кросс-командных сервисов |
 
-**Journey Map Structure:**
+**Структура Journey Map:**
 
-| Stage | User Actions | Touchpoints | Thoughts | Emotion (1–5) | Pain Points | Opportunities |
-|-------|-------------|-------------|----------|----------------|-------------|---------------|
-| [Stage 1] | | | | | | |
-| [Stage 2] | | | | | | |
+| Стадия | Действия пользователя | Touchpoint'ы | Мысли | Эмоция (1–5) | Болевые точки | Возможности |
+|--------|------------------------|--------------|-------|---------------|----------------|-------------|
+| [Стадия 1] | | | | | | |
+| [Стадия 2] | | | | | | |
 
-**Emotion scale:** 1 = Angry/Frustrated → 3 = Neutral → 5 = Delighted
+**Шкала эмоций:** 1 = Злой/Раздражённый → 3 = Нейтральный → 5 = В восторге
 
-**Patterns to identify:**
-- **"Valley of Death"** — sustained low emotions across consecutive stages → critical friction zone; address this first
-- **"Aha Moment"** — sharp positive emotional spike → amplify this, build toward it faster in the onboarding flow
+**Какие паттерны искать:**
+- **«Valley of Death»** — устойчиво низкие эмоции на нескольких соседних стадиях → критическая зона трения; адресуй это первым
+- **«Aha Moment»** — резкий положительный эмоциональный скачок → усиливай это, веди к нему быстрее в onboarding
 
 **Opportunity Priority Score:**
 
 > Priority = (Frequency + Severity + Breadth) × Solvability
 
-Rate each factor 1–5. Scores ≥ 45 = high-priority opportunity to carry into Stage 2 strategy.
+Оцени каждый фактор 1–5. Оценки ≥ 45 = высокоприоритетная возможность для переноса в Стадию 2 (стратегия).
 
-List the top 3 scored opportunities before moving to Competitive Analysis.
-
----
-
-## Part 3 — Competitive Analysis
-
-Understand how the market currently addresses this problem.
-
-### Comparison Table
-
-| Criterion | Our product | Competitor A | Competitor B |
-|-----------|-------------|--------------|--------------|
-| Key features | | | |
-| Target audience | | | |
-| Business model | | | |
-| UX / ease of use | | | |
-| Pricing | | | |
-| Weaknesses | | | |
-
-### Sources for Analysis
-
-- **G2, Capterra, Trustpilot** — real user reviews with pain points
-- **App Store / Google Play** — ratings, one-star complaints
-- **Reddit, niche forums** — unfiltered user opinions without PR filter
-- **Changelogs / release notes** — what competitors prioritise and how fast they ship
-- **LinkedIn, Glassdoor** — how the company describes itself and its product direction
-
-### What to Look for in Competitor Reviews
-
-- **Repeated complaints** → our opportunity to differentiate
-- **What they praise** → table stakes (we must have at minimum)
-- **Why users churn** → our retention / acquisition argument
-
-### Competitive Response Tiering
-
-After analysis, classify each finding into one of four response levels:
-
-| Tier | Action | When to use |
-|------|--------|-------------|
-| **Ignore** | No action needed | Competitor feature targets a different segment entirely |
-| **Monitor** | Track quarterly | Could become relevant in 6–12 months if they gain traction |
-| **Respond** | Address in next roadmap cycle | Meaningful traction exists; the gap is hurting us now |
-| **Lead** | Invest significantly and go further | Core to our differentiation — win here or lose the market |
-
-**Critical discipline:** If a competitor does NOT have a feature — investigate **why** before assuming they're behind. It may be a deliberate positioning choice, a technical constraint, or a signal that demand simply doesn't exist at scale. The absence of a feature is a data point, not a gap.
-
-### Competitor Signal Tracker
-
-Monitor five signal types continuously — not just during discovery sprints:
-
-| Signal Type | What to track | Where to look |
-|-------------|--------------|---------------|
-| **Product** | New features, changelog, App Store updates, version releases | Official blog, release notes, App Store |
-| **Pricing** | Plan changes, new tiers, promotions, bundling shifts | Pricing page, web archive snapshots |
-| **Marketing** | New landing pages, repositioning, ad campaigns, keyword targeting | SimilarWeb, SpyFu, LinkedIn ads |
-| **Hiring** | Open roles → reveals investment direction (e.g., ML Engineer = AI bet) | LinkedIn Jobs, Glassdoor |
-| **Customer** | Reviews, churned customer posts, support community topics | G2, Reddit, Twitter/X, churned user interviews |
-
-**Classification — for each signal, decide:**
-- **Reactive** — a gap we need to close because it's hurting us now
-- **Proactive** — an area where we can move first before they do
-
-**Critical rule:** Talk to churned users specifically. Successful customers never experience the failure modes that cause churn — only churned users reveal those. One churned-user interview is worth ten happy-user interviews for competitive intelligence.
+Перечисли топ-3 оценённых возможности перед переходом к конкурентному анализу.
 
 ---
 
-## Part 4 — Quantitative Research
+## Часть 3 — Конкурентный анализ
 
-Validate that the problem is widespread, not anecdotal.
+Пойми, как рынок сейчас решает эту проблему.
 
-### Product Analytics — Key Questions
+### Сравнительная таблица
 
-- How often do users encounter this situation? (event frequency)
-- What % of users complete the current flow? (funnel conversion)
-- Where is the highest drop-off point?
-- Which segment suffers most? (cohort breakdown)
+| Критерий | Наш продукт | Конкурент A | Конкурент B |
+|----------|-------------|-------------|-------------|
+| Ключевые фичи | | | |
+| Целевая аудитория | | | |
+| Бизнес-модель | | | |
+| UX / простота | | | |
+| Ценообразование | | | |
+| Слабые места | | | |
 
-### Survey Design Rules
+### Источники для анализа
 
-- One idea per question — never combine two thoughts
-- Avoid leading questions: instead of "How much does X bother you?" use "Rate X from 1–5"
-- Ask about past behaviour, not hypothetical intent
-- Always include one open-ended question at the end
+- **G2, Capterra, Trustpilot** — реальные отзывы с болевыми точками
+- **App Store / Google Play** — рейтинги, жалобы на одну звезду
+- **Reddit, нишевые форумы** — нефильтрованные мнения без PR-цензуры
+- **Changelogs / release notes** — что конкуренты приоритизируют и с какой скоростью шипят
+- **LinkedIn, Glassdoor** — как компания описывает себя и направление продукта
 
-### Problem Validation Survey Template
+### Что искать в отзывах на конкурентов
+
+- **Повторяющиеся жалобы** → наша возможность для дифференциации
+- **Что хвалят** → базовая планка (минимум, который мы обязаны иметь)
+- **Почему уходят** → наш аргумент для retention / acquisition
+
+### Tiering конкурентной реакции
+
+После анализа классифицируй каждый вывод в один из четырёх уровней реакции:
+
+| Tier | Действие | Когда использовать |
+|------|----------|---------------------|
+| **Ignore** | Действие не требуется | Фича конкурента целит в совершенно другой сегмент |
+| **Monitor** | Отслеживать раз в квартал | Может стать релевантной через 6–12 месяцев, если наберёт силу |
+| **Respond** | Закрыть в следующем цикле roadmap | Есть значимая тяга; разрыв вредит нам сейчас |
+| **Lead** | Значительно инвестировать и идти дальше | Ключевое для нашей дифференциации — выигрывай здесь или теряй рынок |
+
+**Критическая дисциплина:** Если у конкурента НЕТ какой-то фичи — разберись **почему** до того, как предполагать, что они отстают. Это может быть сознательным выбором позиционирования, техническим ограничением или сигналом, что спрос просто не существует в масштабе. Отсутствие фичи — это data-point, а не gap.
+
+### Трекер конкурентных сигналов
+
+Отслеживай пять типов сигналов постоянно — не только во время discovery-спринтов:
+
+| Тип сигнала | Что отслеживать | Где искать |
+|-------------|------------------|------------|
+| **Продукт** | Новые фичи, changelog, обновления в App Store, релизы | Официальный блог, release notes, App Store |
+| **Цены** | Изменения тарифов, новые тиры, акции, изменения в бандлах | Страница pricing, web archive snapshots |
+| **Маркетинг** | Новые лендинги, репозиционирование, рекламные кампании, таргетинг по ключам | SimilarWeb, SpyFu, LinkedIn ads |
+| **Найм** | Открытые вакансии → раскрывают направление инвестиций (например, ML Engineer = ставка на AI) | LinkedIn Jobs, Glassdoor |
+| **Клиенты** | Отзывы, посты ушедших клиентов, темы в сообществе поддержки | G2, Reddit, Twitter/X, интервью ушедших пользователей |
+
+**Классификация — для каждого сигнала реши:**
+- **Reactive** — разрыв, который нужно закрыть, потому что он вредит сейчас
+- **Proactive** — область, где мы можем сделать ход первыми
+
+**Критическое правило:** Говори отдельно с ушедшими пользователями. Успешные клиенты никогда не переживают сценарии отказа, приводящие к churn'у — только ушедшие их раскрывают. Одно интервью с ушедшим пользователем стоит десяти со счастливыми для конкурентной разведки.
+
+---
+
+## Часть 4 — Количественное исследование
+
+Валидируй, что проблема массовая, а не анекдотичная.
+
+### Продуктовая аналитика — ключевые вопросы
+
+- Как часто пользователи сталкиваются с этой ситуацией? (частота событий)
+- Какой % пользователей проходит текущий флоу? (конверсия воронки)
+- Где наивысшая точка отвала?
+- Какой сегмент страдает сильнее всего? (разрез по когортам)
+
+### Правила дизайна опросов
+
+- Одна мысль на вопрос — никогда не смешивай две
+- Избегай наводящих вопросов: вместо «Насколько сильно X тебя раздражает?» — «Оцени X от 1 до 5»
+- Спрашивай о прошлом поведении, не о гипотетических намерениях
+- Всегда включай один открытый вопрос в конце
+
+### Шаблон Problem Validation Survey
 
 ```
-1. How often do you [describe the situation]?
-   (Daily / Several times a week / Weekly / Rarely)
+1. Как часто ты [опиши ситуацию]?
+   (Ежедневно / Несколько раз в неделю / Еженедельно / Редко)
 
-2. How much of a problem is this for you?
-   (1 = Not a problem, 5 = Serious problem)
+2. Насколько это проблема для тебя?
+   (1 = Не проблема, 5 = Серьёзная проблема)
 
-3. How do you currently handle this? [open-ended]
+3. Как ты сейчас с этим справляешься? [открытый ответ]
 
-4. What would change for you if this problem didn't exist? [open-ended]
+4. Что изменилось бы для тебя, если бы этой проблемы не было? [открытый ответ]
 ```
 
-**NPS baseline (if applicable):** "On a scale of 0–10, how likely are you to recommend [product] to a colleague?" — Detractors (0–6) often name the core problem in follow-up.
+**NPS baseline (если применимо):** «По шкале от 0 до 10, насколько вероятно, что ты порекомендуешь [продукт] коллеге?» — Детракторы (0–6) часто называют основную проблему в follow-up.
 
 ---
 
-## Part 5 — Synthesis: Known / Assumed / Unknown
+## Часть 5 — Синтез: Known / Assumed / Unknown
 
-After qualitative and quantitative research, map confidence levels explicitly. This keeps the team honest about what is evidence vs belief.
+После качественного и количественного исследования явно маркируй уровни уверенности. Это держит команду в честности по поводу того, что — доказательство, а что — вера.
 
-| What we KNOW (evidence + source) | What we ASSUME (no data yet) | What we DON'T KNOW (open question) |
-|----------------------------------|------------------------------|-------------------------------------|
-| [Fact — interview / analytics] | [Assumption to validate] | [Question to answer before PRD] |
+| Что мы ЗНАЕМ (доказательство + источник) | Что мы ПРЕДПОЛАГАЕМ (пока нет данных) | Чего мы НЕ ЗНАЕМ (открытый вопрос) |
+|--------------------------------------------|----------------------------------------|--------------------------------------|
+| [Факт — интервью / аналитика] | [Предположение для валидации] | [Вопрос, на который нужно ответить до PRD] |
 
 ---
 
-## Part 5.5 — Assumption Mapping
+## Часть 5.5 — Assumption Mapping
 
-Map and prioritise your assumptions before writing hypotheses. This keeps the team honest about what's evidence vs belief — and flags critical risks before they reach the PRD.
+Картируй и приоритизируй свои предположения до написания гипотез. Это держит команду честной относительно доказательств vs веры — и помечает критические риски до того, как они дойдут до PRD.
 
-### 4-Category Framework
+### 4-категорийный фреймворк
 
-| Category | Question | Example assumption |
-|----------|----------|--------------------|
-| **Desirability** | Do users actually want this? | "Sales reps want AI-generated call summaries" |
-| **Feasibility** | Can we build it technically? | "We can process audio in <2 seconds on current infra" |
-| **Viability** | Does it make business sense? | "Users will pay $20/mo more for this feature" |
-| **Usability** | Can users figure out how to use it? | "Reps will adopt the new flow without training" |
+| Категория | Вопрос | Пример предположения |
+|-----------|--------|----------------------|
+| **Desirability** | Нужно ли это пользователям? | «Sales-представителям нужны AI-генерированные summary звонков» |
+| **Feasibility** | Можем ли мы это технически собрать? | «Мы можем обрабатывать аудио <2 сек на текущей инфре» |
+| **Viability** | Есть ли в этом бизнес-смысл? | «Пользователи заплатят $20/мес больше за эту фичу» |
+| **Usability** | Смогут ли пользователи разобраться, как этим пользоваться? | «Sales примут новый флоу без обучения» |
 
-### Assumption Prioritisation
+### Приоритизация предположений
 
-For each assumption, score:
-- **Impact** (1–5): How badly does the project fail if this assumption is wrong?
-- **Confidence** (1–5): How sure are we right now?
+Для каждого предположения оцени:
+- **Impact** (1–5): Насколько плохо проект провалится, если это предположение окажется неверным?
+- **Confidence** (1–5): Насколько мы уверены прямо сейчас?
 
 > `Priority = Impact − Confidence`
 
-Higher Priority score = validate first. Negative score = low risk, can proceed.
+Более высокий Priority = валидировать первым. Отрицательный балл = низкий риск, можно продолжать.
 
-| Assumption | Category | Impact (1–5) | Confidence (1–5) | Priority | Action |
-|------------|----------|--------------|------------------|----------|--------|
-| [Assumption] | Desirability | | | | Validate / Proceed |
+| Предположение | Категория | Impact (1–5) | Confidence (1–5) | Priority | Действие |
+|---------------|-----------|--------------|------------------|----------|----------|
+| [Предположение] | Desirability | | | | Validate / Proceed |
 
-### 🚨 CRITICAL Flag
+### 🚨 CRITICAL-флаг
 
-> If **Impact ≥ 4** AND **Confidence ≤ 2** → **STOP. Validate this assumption before writing the PRD.**
+> Если **Impact ≥ 4** И **Confidence ≤ 2** → **СТОП. Валидируй это предположение до написания PRD.**
 
-A CRITICAL assumption that turns out wrong will invalidate the entire solution. No amount of good execution rescues a wrong assumption.
+Критическое предположение, которое окажется неверным, обнулит всё решение. Никакое количество хорошего execution не спасёт ошибочное предположение.
 
-**Validation methods by category:**
+**Методы валидации по категориям:**
 
-| Category | Fast validation method |
-|----------|----------------------|
-| Desirability | 3–5 user interviews, fake door test, landing page with signup |
-| Feasibility | Technical spike (1–3 days), proof of concept |
-| Viability | Pricing survey (Van Westendorp), willingness-to-pay interview |
-| Usability | Paper prototype test, 5-second test, moderated walkthrough |
-
----
-
-## Part 6 — Hypotheses & Problem Statement
-
-### Testable Hypothesis Format
-
-For each key assumption from the table above:
-> "We believe that **[user segment]** experiences **[problem]** because **[assumption]**. We'll know this is true if **[measurable signal]**."
-
-Example:
-> "We believe that sales reps lose deals in follow-ups because they lack a quick view of prior interactions. We'll know this is true if >60% of surveyed reps report spending 5+ minutes searching history before calls."
-
-### Problem Statement Template
-
-Synthesise everything into one statement:
-> "Users who **[context]** struggle to **[obstacle]** when trying to **[goal]**, which results in **[negative outcome — user + business]**."
-
-This statement should be:
-- Grounded in evidence (at least one interview + one data point)
-- Focused on ONE core problem (not a list)
-- Free of solution language ("they need a button that...")
-
-### Scope Definition — What This Problem Is NOT
-
-Explicitly list what this discovery effort does NOT cover. This prevents scope creep before the PRD even starts.
+| Категория | Быстрый метод валидации |
+|-----------|------------------------|
+| Desirability | 3–5 пользовательских интервью, fake door-тест, лендинг с регистрацией |
+| Feasibility | Технический spike (1–3 дня), proof of concept |
+| Viability | Pricing-опрос (Van Westendorp), интервью о готовности платить |
+| Usability | Тест бумажного прототипа, 5-second test, модерируемый walkthrough |
 
 ---
 
-## Gate Conditions — When to Move to Stage 2
+## Часть 6 — Гипотезы и Problem Statement
 
-Only proceed to Strategy & Prioritization when ALL of the following are true:
+### Формат проверяемой гипотезы
 
-- [ ] Minimum 5 interviews conducted — patterns are repeating
-- [ ] At least one quantitative data point (survey, analytics, support tickets)
-- [ ] Problem Statement is written and reviewed
-- [ ] Target audience is specific (not "all users")
-- [ ] Known / Assumed / Unknown table is filled
-- [ ] At least one testable hypothesis is formulated
-- [ ] Competitive context is documented (even if brief)
+Для каждого ключевого предположения из таблицы выше:
+> «Мы считаем, что **[сегмент пользователей]** испытывает **[проблема]**, потому что **[допущение]**. Мы будем знать, что это правда, если **[измеримый сигнал]**».
 
-If any condition is unmet, continue research or explicitly note the gap as a risk in `00_context.md`.
+Пример:
+> «Мы считаем, что sales-представители теряют сделки в follow-up, потому что у них нет быстрого просмотра предыдущих взаимодействий. Мы будем знать, что это правда, если >60% опрошенных sales сообщат, что тратят 5+ минут на поиск истории перед звонками».
+
+### Шаблон Problem Statement
+
+Синтезируй всё в одно утверждение:
+> «Пользователи, которые **[контекст]**, с трудом **[препятствие]**, когда пытаются **[цель]**, что приводит к **[негативный результат — пользовательский + бизнес]**».
+
+Это утверждение должно быть:
+- Подкреплено доказательствами (минимум одно интервью + одна точка данных)
+- Сфокусировано на ОДНОЙ основной проблеме (не списке)
+- Без формулировок решения («им нужна кнопка, которая...»)
+
+### Определение скоупа — что эта проблема НЕ
+
+Явно перечисли, что данное discovery-усилие НЕ покрывает. Это предотвращает расползание скоупа ещё до старта PRD.
 
 ---
 
-## Output Format — `_workspace/01_research.md`
+## Gate Conditions — когда переходить к Стадии 2
+
+Переходи к Strategy & Prioritization только когда ВСЁ ниже правда:
+
+- [ ] Проведено минимум 5 интервью — паттерны повторяются
+- [ ] Есть хотя бы одна количественная точка данных (опрос, аналитика, тикеты поддержки)
+- [ ] Problem Statement написан и проверен
+- [ ] Целевая аудитория конкретна (не «все пользователи»)
+- [ ] Таблица Known / Assumed / Unknown заполнена
+- [ ] Сформулирована хотя бы одна проверяемая гипотеза
+- [ ] Конкурентный контекст задокументирован (хотя бы коротко)
+
+Если какое-то условие не выполнено — продолжай исследование или явно пометь пробел как риск в `00_context.md`.
+
+---
+
+## Формат вывода — `_workspace/01_research.md`
 
 ```markdown
-# Stage 1: Discovery & Problem Definition
+# Стадия 1: Discovery и определение проблемы
 
 ## Problem Statement
-[One statement using the template above — evidence-backed]
+[Одно утверждение по шаблону выше — с доказательной базой]
 
-## Target Users
-- Primary segment: [who + size estimate]
-- Secondary segment: [who]
+## Целевые пользователи
+- Первичный сегмент: [кто + оценка размера]
+- Вторичный сегмент: [кто]
 
-## JTBD Statements
-1. When [situation], I want to [outcome], so that [motivation]
-   — Frequency: Daily/Weekly | Severity: High/Medium/Low
+## JTBD-утверждения
+1. Когда [ситуация], я хочу [результат], чтобы [мотивация]
+   — Частота: Ежедневно/Еженедельно | Серьёзность: Высокая/Средняя/Низкая
 2. ...
 
-## Key Pain Points
-- [Pain point 1] — Severity: High | Frequency: Daily
-  Evidence: [interview quote or data source]
+## Ключевые болевые точки
+- [Болевая точка 1] — Серьёзность: Высокая | Частота: Ежедневно
+  Доказательство: [цитата из интервью или источник данных]
 - ...
 
-## Verbatim Quotes
-- "[Exact quote]" — [role, context]
+## Дословные цитаты
+- "[Точная цитата]" — [роль, контекст]
 - ...
 
-## Competitive Landscape
-| Criterion | Our product | Competitor A | Competitor B |
-|-----------|-------------|--------------|--------------|
+## Конкурентный ландшафт
+| Критерий | Наш продукт | Конкурент A | Конкурент B |
+|----------|-------------|-------------|-------------|
 | ... | | | |
 
-Key insight from competitor analysis:
-- Opportunity: [repeated complaint in competitor reviews]
-- Table stakes: [what competitors do well that we must match]
+Ключевой инсайт из конкурентного анализа:
+- Возможность: [повторяющаяся жалоба в отзывах на конкурентов]
+- Базовая планка: [что конкуренты делают хорошо и мы обязаны не отстать]
 
-## Quantitative Signal
-- [Metric / survey result / analytics finding]
-- Sample size: [N]
+## Количественный сигнал
+- [Метрика / результат опроса / вывод аналитики]
+- Размер выборки: [N]
 
 ## Known / Assumed / Unknown
 | Known | Assumed | Unknown |
 |-------|---------|---------|
 | ... | ... | ... |
 
-## Hypotheses to Validate
-1. We believe [X] because [Y]. Signal: [Z]
+## Гипотезы для валидации
+1. Мы считаем, что [X], потому что [Y]. Сигнал: [Z]
 2. ...
 
-## Out of Scope (This Problem Is NOT)
-- [Out of scope item 1]
+## Out of Scope (эта проблема НЕ)
+- [Пункт out of scope 1]
 - ...
 
-## Gate Conditions Status
-- [x] 5+ interviews conducted
-- [x] Quantitative data point exists
-- [x] Problem Statement written
-- [ ] ... (list any unmet conditions as risks)
+## Статус Gate Conditions
+- [x] Проведено 5+ интервью
+- [x] Есть количественная точка данных
+- [x] Problem Statement написан
+- [ ] ... (перечисли все невыполненные условия как риски)
 
-## Recommended Next Steps Before Stage 2
-- [Any remaining validation actions]
+## Рекомендуемые следующие шаги до Стадии 2
+- [Оставшиеся действия по валидации]
 ```
